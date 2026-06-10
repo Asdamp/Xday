@@ -28,6 +28,7 @@ class MainApplication : Application() {
             Timber.plant(Timber.DebugTree())
         }
         MobileAds.initialize(this)
+        com.asdamp.x_day.widget.WidgetRefreshWorker.schedule(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationChannel = NotificationChannel(
                 "dates",

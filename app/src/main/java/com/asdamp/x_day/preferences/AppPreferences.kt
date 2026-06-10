@@ -54,4 +54,16 @@ class AppPreferences @Inject constructor(
     suspend fun setRateAppNever() {
         context.dataStore.edit { it[Keys.RATE_APP_NEVER] = true }
     }
+
+    // Per-widget: key is "widget_date_id_<appWidgetId>"
+    fun widgetDateId(appWidgetId: Int): Flow<Int> =
+        context.dataStore.data.map { it[intPreferencesKey("widget_date_id_$appWidgetId")] ?: -1 }
+
+    suspend fun setWidgetDateId(appWidgetId: Int, dateId: Int) {
+        context.dataStore.edit { it[intPreferencesKey("widget_date_id_$appWidgetId")] = dateId }
+    }
+
+    suspend fun clearWidgetDateId(appWidgetId: Int) {
+        context.dataStore.edit { it.remove(intPreferencesKey("widget_date_id_$appWidgetId")) }
+    }
 }
