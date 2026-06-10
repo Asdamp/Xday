@@ -11,10 +11,10 @@ import android.os.Build
 import com.asdamp.widget.XdayWidgetProvider
 import com.google.android.gms.ads.MobileAds
 import com.google.android.material.color.DynamicColors
-import com.jakewharton.threetenabp.AndroidThreeTen
-import com.pixplicity.easyprefs.library.Prefs
+import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
 
+@HiltAndroidApp
 class MainApplication : Application() {
     override fun onTerminate() {
         Costanti.chiudiDB()
@@ -27,13 +27,6 @@ class MainApplication : Application() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
-        Prefs.Builder()
-            .setContext(this)
-            .setMode(MODE_PRIVATE)
-            .setPrefsName(packageName)
-            .setUseDefaultSharedPreference(true)
-            .build()
-        AndroidThreeTen.init(this)
         MobileAds.initialize(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationChannel = NotificationChannel(
@@ -45,7 +38,6 @@ class MainApplication : Application() {
             manager.createNotificationChannel(notificationChannel)
         }
         initSingletons()
-
     }
 
     protected fun initSingletons() {
@@ -65,16 +57,11 @@ class MainApplication : Application() {
     @TargetApi(Build.VERSION_CODES.HONEYCOMB)
     fun aggiornaWidget() {
         if (Costanti.getOsVersion() >= 11) {
-            val appwidgetmanager = AppWidgetManager
-                .getInstance(this)
+            val appwidgetmanager = AppWidgetManager.getInstance(this)
             appwidgetmanager.notifyAppWidgetViewDataChanged(
-                appwidgetmanager
-                    .getAppWidgetIds(
-                        ComponentName(
-                            this,
-                            XdayWidgetProvider::class.java
-                        )
-                    ), R.id.list_view_widget
+                appwidgetmanager.getAppWidgetIds(
+                    ComponentName(this, XdayWidgetProvider::class.java)
+                ), R.id.list_view_widget
             )
         }
     }
