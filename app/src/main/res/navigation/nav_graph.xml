@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dateListFragment">
+
+    <fragment
+        android:id="@+id/dateListFragment"
+        android:name="com.asdamp.x_day.ui.DateListFragment"
+        android:label="Xday"
+        tools:layout="@layout/fragment_date_list">
+
+        <action
+            android:id="@+id/action_dateList_to_newDate"
+            app:destination="@id/dateEditFragment" />
+
+        <action
+            android:id="@+id/action_dateList_to_editDate"
+            app:destination="@id/dateEditFragment">
+            <argument
+                android:name="dateId"
+                app:argType="integer" />
+        </action>
+
+        <action
+            android:id="@+id/action_dateList_to_about"
+            app:destination="@id/aboutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dateEditFragment"
+        android:name="com.asdamp.x_day.ui.DateEditFragment"
+        android:label="Edit Date"
+        tools:layout="@layout/fragment_date_edit">
+
+        <argument
+            android:name="dateId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.asdamp.x_day.ui.AboutFragment"
+        android:label="About" />
+
+</navigation>
