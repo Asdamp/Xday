@@ -29,6 +29,7 @@ import com.thebluealliance.spectrum.SpectrumDialog;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
 
+import com.bumptech.glide.Glide;
 import timber.log.Timber;
 
 public class Add extends AppCompatActivity {
@@ -183,10 +184,10 @@ public class Add extends AppCompatActivity {
 
         innerBinding.ivCurrColor.setImageDrawable(cd);
         if(data.getImage()!=null ) {
-            GlideApp.with(this).load(data.getImage()).fitCenter().into(binding.appBarLayout.ivDateImage);
+            Glide.with(this).load(data.getImage()).fitCenter().into(binding.appBarLayout.ivDateImage);
         }
         else{
-            GlideApp.with(this).load(cd).fitCenter().into(binding.appBarLayout.ivDateImage);
+            Glide.with(this).load(cd).fitCenter().into(binding.appBarLayout.ivDateImage);
 
         }
 
@@ -202,7 +203,7 @@ public class Add extends AppCompatActivity {
             this.data.setImage(selectedImage);
             this.getContentResolver().takePersistableUriPermission(selectedImage, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             //Log.d("Matisse", "mSelected: " + mImageSelected);
-            GlideApp.with(this).load(this.data.getImage()).fitCenter().into(binding.appBarLayout.ivDateImage);
+            Glide.with(this).load(this.data.getImage()).fitCenter().into(binding.appBarLayout.ivDateImage);
             binding.appBarLayout.fabAddImage.setChecked(true);
 
 

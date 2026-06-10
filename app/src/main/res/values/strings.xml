@@ -82,5 +82,7 @@
     <string name="Minuti">"Minutes"</string>
     <string name="Secondi">"Seconds"</string>
     <string name="select_widget_date">Let\'s select a date to show in your brand new widget</string>
-
+    <!-- Replace with real AdMob IDs before release. Test IDs used here. -->
+    <string name="banner_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="banner_ad_unit_id">ca-app-pub-3940256099942544/6300978111</string>
 </resources>

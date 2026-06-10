@@ -27,7 +27,7 @@ import com.asdamp.exception.WidgetConfigurationNotFoundException;
 import com.asdamp.utility.UserInfoUtility;
 import com.asdamp.x_day.Costanti;
 import com.asdamp.x_day.Data;
-import com.asdamp.x_day.GlideApp;
+import com.bumptech.glide.Glide;
 import com.asdamp.x_day.R;
 
 import androidx.cardview.widget.CardView;
@@ -53,7 +53,7 @@ public class XdayWidgetSingleDateProvider extends AppWidgetProvider {
 		/*
 		holder.mImage.setImageDrawable(null);
 		if(data.getImage()!=null)
-			GlideApp.with(context).load(data.getImage()).centerCrop().into(holder.mImage);
+			Glide.with(context).load(data.getImage()).centerCrop().into(holder.mImage);
       /*  else
             holder.mImage.setVisibility(View.INVISIBLE
             );*/

@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.asdamp.adapters.DateListAdapter.HeaderHolder
 import com.asdamp.utility.UserInfoUtility
 import com.asdamp.x_day.Data
-import com.asdamp.x_day.GlideApp
+import com.bumptech.glide.Glide
 import com.asdamp.x_day.R
 import com.omega_r.libs.omegarecyclerview.OmegaRecyclerView
 import com.omega_r.libs.omegarecyclerview.sticky_decoration.StickyAdapter
@@ -118,7 +118,7 @@ class DateListAdapter(private val date: MutableList<Data>) : RecyclerView.Adapte
         cardView.setCardBackgroundColor(data.color)
         val p: Palette? = null
         holder.mImage.setImageDrawable(null)
-        if (data.image != null) GlideApp.with(context).load(data.image).centerCrop().into(holder.mImage)
+        if (data.image != null) Glide.with(context).load(data.image).centerCrop().into(holder.mImage)
         /*  else
             holder.mImage.setVisibility(View.INVISIBLE
             );*/holder.mDate.text = date[i].toString()
