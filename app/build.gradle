@@ -136,8 +136,8 @@ dependencies {
     // Lottie
     implementation 'com.airbnb.android:lottie:6.1.0'
 
-    // AppIntro — TODO: upgrade to 6.x in Task 20 when IntroActivity/AppIntroBaseLottieFragment are replaced
-    implementation 'com.github.AppIntro:AppIntro:5.1.0'
+    // AppIntro 6.x
+    implementation 'com.github.AppIntro:AppIntro:6.1.0'
 
     // Date/time picker
     implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
