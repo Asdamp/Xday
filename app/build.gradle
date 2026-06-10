@@ -142,9 +142,6 @@ dependencies {
     // Date/time picker
     implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
 
-    // TODO: Remove in Task 19 when add.xml is migrated to TextInputLayout
-    implementation 'com.github.HITGIF:TextFieldBoxes:1.4.5'
-
     // Temp legacy deps — to be removed as old files are migrated
     // TODO: Remove in Task 14 (MainApplication) and Task 17-18 (DateListAdapter/DateListActivity)
     implementation 'com.pixplicity.easyprefs:EasyPrefs:1.10.0'
