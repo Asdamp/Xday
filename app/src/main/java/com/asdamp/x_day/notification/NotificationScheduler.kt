@@ -4,7 +4,6 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import com.asdamp.notification.XdayNotification
 import com.asdamp.x_day.model.DateModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -43,7 +42,7 @@ class NotificationScheduler @Inject constructor(
     }
 
     private fun notificationIntent(dateId: Int): Intent =
-        Intent(context, XdayNotification::class.java).apply {
+        Intent(context, NotificationReceiver::class.java).apply {
             putExtra("dateId", dateId)
         }
 }

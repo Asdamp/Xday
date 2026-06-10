@@ -19,7 +19,7 @@
 
     </include>
 
-    <com.omega_r.libs.omegarecyclerview.OmegaRecyclerView
+    <androidx.recyclerview.widget.RecyclerView
         android:visibility="visible"
         android:id="@+id/rv_date_list"
         android:layout_width="0dp"

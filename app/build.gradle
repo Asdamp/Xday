@@ -142,24 +142,6 @@ dependencies {
     // Date/time picker
     implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
 
-    // Legacy deps still required by old files not yet fully removed.
-    // Blocking files are noted below. Remove each dep once its blocking files are gone.
-    //
-    // EasyPrefs — still used by:
-    //   - DateListActivity.kt (old, in manifest, referenced by XdayNotification + XdayWidgetSingleDateConfigure)
-    //   - com/asdamp/adapters/DateListAdapter.kt (old, used by XdayWidgetSingleDateConfigure.java)
-    implementation 'com.pixplicity.easyprefs:EasyPrefs:1.10.0'
-    // ThreeTenABP — still used by:
-    //   - com/asdamp/adapters/DateListAdapter.kt (old, used by XdayWidgetSingleDateConfigure.java)
-    implementation 'com.jakewharton.threetenabp:threetenabp:1.4.6'
-    // OmegaRecyclerView — still used by:
-    //   - DateListActivity.kt (old, in manifest)
-    //   - com/asdamp/adapters/DateListAdapter.kt (old)
-    //   - content_date_list.xml (old layout used by app_bar_date_list.xml)
-    implementation 'com.github.Omega-R:OmegaRecyclerView:1.9.7@aar'
-    // Joda-Time — still used by Data.java (core model, not yet replaced)
-    implementation 'joda-time:joda-time:2.12.5'
-
     // Color picker
     implementation 'com.thebluealliance:spectrum:0.7.1'
 
