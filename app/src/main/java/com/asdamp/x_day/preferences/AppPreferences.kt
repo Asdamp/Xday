@@ -22,16 +22,10 @@ class AppPreferences @Inject constructor(
     private object Keys {
         val SORT_MODE = intPreferencesKey("sort_mode")
         val SORT_REVERSED = booleanPreferencesKey("sort_reversed")
-        val IS_FIRST_RUN = booleanPreferencesKey("is_first_run")
-        val RATE_APP_COUNTER = intPreferencesKey("rate_app_counter")
-        val RATE_APP_NEVER = booleanPreferencesKey("rate_app_never")
     }
 
     val sortMode: Flow<Int> = context.dataStore.data.map { it[Keys.SORT_MODE] ?: 0 }
     val sortReversed: Flow<Boolean> = context.dataStore.data.map { it[Keys.SORT_REVERSED] ?: false }
-    val isFirstRun: Flow<Boolean> = context.dataStore.data.map { it[Keys.IS_FIRST_RUN] ?: true }
-    val rateAppCounter: Flow<Int> = context.dataStore.data.map { it[Keys.RATE_APP_COUNTER] ?: 0 }
-    val rateAppNever: Flow<Boolean> = context.dataStore.data.map { it[Keys.RATE_APP_NEVER] ?: false }
 
     suspend fun setSortMode(value: Int) {
         context.dataStore.edit { it[Keys.SORT_MODE] = value }
@@ -39,31 +33,5 @@ class AppPreferences @Inject constructor(
 
     suspend fun setSortReversed(value: Boolean) {
         context.dataStore.edit { it[Keys.SORT_REVERSED] = value }
-    }
-
-    suspend fun setFirstRunDone() {
-        context.dataStore.edit { it[Keys.IS_FIRST_RUN] = false }
-    }
-
-    suspend fun incrementRateAppCounter() {
-        context.dataStore.edit { prefs ->
-            prefs[Keys.RATE_APP_COUNTER] = (prefs[Keys.RATE_APP_COUNTER] ?: 0) + 1
-        }
-    }
-
-    suspend fun setRateAppNever() {
-        context.dataStore.edit { it[Keys.RATE_APP_NEVER] = true }
-    }
-
-    // Per-widget: key is "widget_date_id_<appWidgetId>"
-    fun widgetDateId(appWidgetId: Int): Flow<Int> =
-        context.dataStore.data.map { it[intPreferencesKey("widget_date_id_$appWidgetId")] ?: -1 }
-
-    suspend fun setWidgetDateId(appWidgetId: Int, dateId: Int) {
-        context.dataStore.edit { it[intPreferencesKey("widget_date_id_$appWidgetId")] = dateId }
-    }
-
-    suspend fun clearWidgetDateId(appWidgetId: Int) {
-        context.dataStore.edit { it.remove(intPreferencesKey("widget_date_id_$appWidgetId")) }
     }
 }
