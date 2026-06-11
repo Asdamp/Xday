@@ -139,9 +139,6 @@ dependencies {
     // AppIntro 6.x
     implementation 'com.github.AppIntro:AppIntro:6.1.0'
 
-    // Date/time picker
-    implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
-
     // Color picker
     implementation 'com.thebluealliance:spectrum:0.7.1'
 
