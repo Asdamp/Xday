@@ -1,12 +1,17 @@
 package com.asdamp.x_day.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
 import com.asdamp.x_day.model.DateModel
 import com.asdamp.x_day.notification.NotificationScheduler
 import com.asdamp.x_day.repository.DateRepository
+import com.asdamp.x_day.widget.WidgetRefreshWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +22,7 @@ import javax.inject.Inject
 class DateEditViewModel @Inject constructor(
     private val repository: DateRepository,
     private val notificationScheduler: NotificationScheduler,
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -59,6 +65,7 @@ class DateEditViewModel @Inject constructor(
                 model
             }
             notificationScheduler.schedule(modelWithId)
+            refreshWidgets()
             _isSaved.value = true
         }
     }
@@ -68,8 +75,14 @@ class DateEditViewModel @Inject constructor(
             val model = _date.value
             notificationScheduler.cancel(model)
             repository.deleteDate(model)
+            refreshWidgets()
             _isSaved.value = true
         }
+    }
+
+    private fun refreshWidgets() {
+        WorkManager.getInstance(context)
+            .enqueue(OneTimeWorkRequestBuilder<WidgetRefreshWorker>().build())
     }
 
     // color = -1 sentinel: no color chosen → DateEditFragment falls back to M3 theme primary
