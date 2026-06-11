@@ -19,7 +19,7 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): XdayDatabase =
-        Room.databaseBuilder(context, XdayDatabase::class.java, "xday_db")
+        Room.databaseBuilder(context, XdayDatabase::class.java, "date.db")
             .addMigrations(MIGRATION_8_9)
             .build()
 
