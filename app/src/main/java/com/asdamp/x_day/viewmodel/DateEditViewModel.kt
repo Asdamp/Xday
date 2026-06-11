@@ -51,12 +51,14 @@ class DateEditViewModel @Inject constructor(
     fun save() {
         viewModelScope.launch {
             val model = _date.value
-            if (isNew) {
-                repository.createDate(model)
+            val modelWithId = if (isNew) {
+                val newId = repository.createDate(model)
+                model.copy(id = newId.toInt())
             } else {
                 repository.updateDate(model)
+                model
             }
-            notificationScheduler.schedule(model)
+            notificationScheduler.schedule(modelWithId)
             _isSaved.value = true
         }
     }
