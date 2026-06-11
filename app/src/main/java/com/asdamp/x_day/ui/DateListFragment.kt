@@ -31,7 +31,7 @@ class DateListFragment : Fragment() {
 
     private val viewModel: DateListViewModel by viewModels()
 
-    private val adapter = DateListAdapter { model ->
+    private val adapter = DateListAdapter { model, _ ->
         findNavController().navigate(
             R.id.action_dateList_to_editDate,
             android.os.Bundle().apply { putInt("dateId", model.id) }

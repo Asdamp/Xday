@@ -1,6 +1,5 @@
 package com.asdamp.x_day.ui
 
-import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -8,10 +7,10 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.asdamp.x_day.databinding.ItemDateBinding
 import com.asdamp.x_day.model.DateModel
-import com.bumptech.glide.Glide
+import com.asdamp.x_day.model.TimeComponents
 
 class DateListAdapter(
-    private val onItemClick: (DateModel) -> Unit,
+    private val onItemClick: (DateModel, ItemDateBinding) -> Unit,
 ) : ListAdapter<DateModel, DateListAdapter.ViewHolder>(DIFF) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -27,29 +26,66 @@ class DateListAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(model: DateModel) {
-            binding.root.setOnClickListener { onItemClick(model) }
-            binding.tvDescription.text = model.description
-            binding.cardView.setCardBackgroundColor(model.color)
+            val context = binding.root.context
+            val containerColor = model.resolveContainerColor(context)
+            val onContainerColor = model.resolveOnContainerColor(context)
+
+            binding.root.setOnClickListener { onItemClick(model, binding) }
+            binding.cardView.setCardBackgroundColor(containerColor)
+            binding.cardView.transitionName = "date_card_${model.id}"
+
+            // Label (event name)
+            binding.tvLabel.text = model.description.uppercase()
+            binding.tvLabel.setTextColor(onContainerColor)
 
             val tc = model.computeTimeComponents()
-            val sb = StringBuilder()
-            if (model.showYears && tc.years > 0) sb.append("${tc.years}y ")
-            if (model.showMonths && tc.months > 0) sb.append("${tc.months}m ")
-            if (model.showWeeks && tc.weeks > 0) sb.append("${tc.weeks}w ")
-            if (model.showDays && tc.days > 0) sb.append("${tc.days}d ")
-            if (model.showHours && tc.hours > 0) sb.append("${tc.hours}h ")
-            if (model.showMinutes && tc.minutes > 0) sb.append("${tc.minutes}min ")
-            if (model.showSeconds) sb.append("${tc.seconds}s")
-            binding.tvCountdown.text = sb.toString().trim()
 
-            if (model.imageUri != null) {
-                Glide.with(binding.root.context)
-                    .load(model.imageUri)
-                    .centerCrop()
-                    .into(binding.ivDateImage)
-            } else {
-                binding.ivDateImage.setImageDrawable(ColorDrawable(model.color))
+            // Ghost number: biggest non-zero enabled unit
+            val ghostValue = when {
+                model.showYears && tc.years > 0 -> tc.years.toString()
+                model.showMonths && tc.months > 0 -> tc.months.toString()
+                model.showWeeks && tc.weeks > 0 -> tc.weeks.toString()
+                model.showDays && tc.days > 0 -> tc.days.toString()
+                model.showHours && tc.hours > 0 -> tc.hours.toString()
+                model.showMinutes && tc.minutes > 0 -> tc.minutes.toString()
+                model.showSeconds -> tc.seconds.toString()
+                else -> ""
             }
+            binding.tvGhost.text = ghostValue
+            binding.tvGhost.setTextColor(onContainerColor)
+
+            // Countdown: biggest unit with label
+            val (countdownText, subtitleText) = buildCountdownTexts(model, tc)
+            binding.tvCountdown.text = countdownText
+            binding.tvCountdown.setTextColor(onContainerColor)
+            binding.tvSubtitle.text = subtitleText
+            binding.tvSubtitle.setTextColor(onContainerColor)
+            binding.tvSubtitle.alpha = 0.7f
+        }
+
+        private fun buildCountdownTexts(model: DateModel, tc: TimeComponents): Pair<String, String> {
+            val suffix = if (model.isPast) " fa" else ""
+
+            // Countdown: leading unit + label
+            val countdown = when {
+                model.showYears && tc.years > 0 -> "${tc.years} anni$suffix"
+                model.showMonths && tc.months > 0 -> "${tc.months} mesi$suffix"
+                model.showWeeks && tc.weeks > 0 -> "${tc.weeks} settimane$suffix"
+                model.showDays && tc.days > 0 -> "${tc.days} giorni$suffix"
+                model.showHours && tc.hours > 0 -> "${tc.hours} ore$suffix"
+                model.showMinutes && tc.minutes > 0 -> "${tc.minutes} minuti$suffix"
+                model.showSeconds -> "${tc.seconds} secondi$suffix"
+                else -> "–"
+            }
+
+            // Subtitle: secondary breakdown
+            val parts = mutableListOf<String>()
+            if (model.showYears && tc.years > 0 && model.showMonths) parts.add("${tc.months} mesi")
+            if ((model.showMonths && tc.months > 0 || model.showYears && tc.years > 0) && model.showDays && tc.days > 0) parts.add("${tc.days} gg")
+            if (model.showHours && tc.hours > 0 && !parts.isEmpty()) parts.add("${tc.hours}h")
+            val subtitle = parts.joinToString(" · ")
+
+            return Pair(countdown, subtitle)
         }
     }
 
