@@ -1,0 +1,12 @@
+<resources>
+    <style name="AppTheme" parent="Theme.Material3.DayNight">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
+        <item name="android:statusBarColor">?colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Xday.ExtraLarge</item>
+    </style>
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.Material3.Dark" />
+</resources>

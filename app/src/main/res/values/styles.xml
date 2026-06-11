@@ -1,29 +1,37 @@
 <resources>
-
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.Material3.Light">
-
-        <item name="android:windowLightStatusBar">true</item>
+    <style name="AppTheme" parent="Theme.Material3.DayNight">
         <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
         <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
         <item name="android:statusBarColor">?colorSurface</item>
-        <item name="windowActionBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Xday.ExtraLarge</item>
     </style>
 
-
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.Material3.ActionBar">
-        <item name="windowNoTitle">true</item>
-
-    </style>
-
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
-
-    <style name="AppTheme.CollapsingText" parent="TextAppearance.AppCompat.Title">
-        <item name="android:textSize">34sp</item>
+    <style name="ShapeAppearance.Xday.ExtraLarge" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">28dp</item>
     </style>
 
     <style name="AppTheme.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">@android:color/transparent</item>
     </style>
 
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.Material3.ActionBar">
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
+
+    <style name="TextAppearance.Xday.CountdownNumber" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textSize">36sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Xday.GhostNumber" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:textSize">56sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:alpha">0.12</item>
+    </style>
 </resources>
