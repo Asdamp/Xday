@@ -18,7 +18,7 @@ class DateEditViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val dateId: Int? = savedStateHandle.get<Int>("dateId")
+    private val dateId: Int? = savedStateHandle.get<Int>("dateId").takeIf { it != -1 }
 
     val isNew: Boolean get() = dateId == null
 
@@ -42,6 +42,10 @@ class DateEditViewModel @Inject constructor(
         _date.value = model
     }
 
+    fun updateColor(color: Int) {
+        _date.value = _date.value.copy(color = color)
+    }
+
     fun save() {
         viewModelScope.launch {
             if (isNew) {
@@ -60,6 +64,7 @@ class DateEditViewModel @Inject constructor(
         }
     }
 
+    // color = -1 sentinel: no color chosen → DateEditFragment falls back to M3 theme primary
     private fun emptyDateModel() = DateModel(
         id = 0,
         targetMs = System.currentTimeMillis(),
