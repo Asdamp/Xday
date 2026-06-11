@@ -6,10 +6,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-import androidx.room.Room
 import com.asdamp.x_day.R
-import com.asdamp.x_day.database.XdayDatabase
+import com.asdamp.x_day.repository.DateRepository
 import com.asdamp.x_day.ui.MainActivity
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,6 +21,12 @@ import kotlinx.coroutines.launch
 
 class NotificationReceiver : BroadcastReceiver() {
 
+    @EntryPoint
+    @InstallIn(SingletonComponent::class)
+    interface ReceiverEntryPoint {
+        fun dateRepository(): DateRepository
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         val dateId = intent.getIntExtra("dateId", -1)
         if (dateId == -1) return
@@ -25,13 +34,12 @@ class NotificationReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                val db = Room.databaseBuilder(
+                val repository = EntryPointAccessors.fromApplication(
                     context.applicationContext,
-                    XdayDatabase::class.java,
-                    "xday_db"
-                ).build()
+                    ReceiverEntryPoint::class.java,
+                ).dateRepository()
 
-                val entity = db.dateDao().getDateById(dateId).first() ?: return@launch
+                val model = repository.getDateById(dateId).first() ?: return@launch
 
                 val openIntent = Intent(context, MainActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -43,7 +51,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
                 val notification = NotificationCompat.Builder(context, "dates")
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(entity.description)
+                    .setContentTitle(model.description)
                     .setContentText(context.getString(R.string.Notifica_il_giorno_e_arrivato))
                     .setAutoCancel(true)
                     .setContentIntent(pendingIntent)
@@ -51,7 +59,6 @@ class NotificationReceiver : BroadcastReceiver() {
 
                 val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 manager.notify(dateId, notification)
-                db.close()
             } finally {
                 pendingResult.finish()
             }
