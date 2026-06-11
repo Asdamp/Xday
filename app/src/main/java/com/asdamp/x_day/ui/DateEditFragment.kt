@@ -12,8 +12,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import com.asdamp.x_day.R
 import com.asdamp.x_day.databinding.FragmentDateEditBinding
 import com.asdamp.x_day.model.DateModel
+import com.google.android.material.transition.MaterialContainerTransform
 import com.asdamp.x_day.viewmodel.DateEditViewModel
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog
@@ -35,6 +37,16 @@ class DateEditFragment : Fragment(), DatePickerDialog.OnDateSetListener, TimePic
 
     private var pickedCalendar = Calendar.getInstance()
     private val displayFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        sharedElementEnterTransition = MaterialContainerTransform().apply {
+            drawingViewId = R.id.nav_host_fragment
+            duration = 400L
+            scrimColor = android.graphics.Color.TRANSPARENT
+            fadeMode = MaterialContainerTransform.FADE_MODE_THROUGH
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?

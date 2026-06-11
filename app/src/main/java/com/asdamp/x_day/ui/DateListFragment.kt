@@ -15,6 +15,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.asdamp.x_day.R
 import com.asdamp.x_day.databinding.FragmentDateListBinding
@@ -31,10 +32,15 @@ class DateListFragment : Fragment() {
 
     private val viewModel: DateListViewModel by viewModels()
 
-    private val adapter = DateListAdapter { model, _ ->
+    private val adapter = DateListAdapter { model, binding ->
+        val extras = FragmentNavigatorExtras(
+            binding.cardView to "date_card_${model.id}"
+        )
         findNavController().navigate(
             R.id.action_dateList_to_editDate,
-            android.os.Bundle().apply { putInt("dateId", model.id) }
+            android.os.Bundle().apply { putInt("dateId", model.id) },
+            null,
+            extras
         )
     }
 
