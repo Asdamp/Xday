@@ -38,6 +38,8 @@ class DateListFragment : Fragment() {
         )
     }
 
+    private var hasAnimatedList = false
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
@@ -79,7 +81,29 @@ class DateListFragment : Fragment() {
                 viewModel.sortedDates.collect { dates ->
                     adapter.submitList(dates)
                     binding.tvEmpty.isVisible = dates.isEmpty()
+                    if (dates.isNotEmpty()) animateListEntry()
                 }
+            }
+        }
+    }
+
+    private fun animateListEntry() {
+        if (hasAnimatedList) return
+        hasAnimatedList = true
+        val recycler = binding.recyclerView
+        recycler.post {
+            val itemCount = recycler.childCount
+            for (i in 0 until itemCount) {
+                val child = recycler.getChildAt(i) ?: continue
+                child.translationY = 80f
+                child.alpha = 0f
+                child.animate()
+                    .translationY(0f)
+                    .alpha(1f)
+                    .setStartDelay(i * 80L)
+                    .setDuration(400L)
+                    .setInterpolator(android.view.animation.OvershootInterpolator(1.1f))
+                    .start()
             }
         }
     }
