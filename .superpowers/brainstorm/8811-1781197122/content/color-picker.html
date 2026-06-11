@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Google Sans', sans-serif; background: #f4f0f8; padding: 24px 20px 48px; color: #1c1b1f; }
+  h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .subtitle { font-size: 14px; color: #49454f; margin-bottom: 24px; }
+  .section-title { font-size: 15px; font-weight: 700; color: #1c1b1f; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e8def8; }
+  .note { font-size: 12px; color: #79747e; margin-bottom: 14px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: #fff; border-radius: 24px; padding: 18px; box-shadow: 0 1px 10px rgba(0,0,0,0.07); }
+  .panel.dark { background: #2b2930; box-shadow: 0 1px 10px rgba(0,0,0,0.3); }
+  .panel-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #49454f; margin-bottom: 12px; }
+  .panel.dark .panel-label { color: #cac4d0; }
+
+  .ms { font-family: 'Material Symbols Rounded'; font-size: 20px; line-height: 1; }
+
+  /* ---- OPTION A: Palette grid ---- */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s;
+  }
+  .swatch.selected::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .swatch.selected { transform: scale(1.15); box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+  .no-color-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px dashed #cac4d0;
+    font-size: 12px;
+    color: #79747e;
+    cursor: pointer;
+  }
+  .dark .no-color-btn { border-color: #49454f; color: #49454f; }
+
+  /* ---- OPTION B: Bottom sheet con slider ---- */
+  .color-preview-bar {
+    height: 48px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #ff1744, #ff6d00, #ffd600, #00e676, #2979ff, #d500f9);
+    position: relative;
+    overflow: hidden;
+  }
+  .color-preview-bar::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 68%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: #2979ff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .slider-track {
+    height: 6px;
+    border-radius: 3px;
+    margin: 10px 0 6px;
+    background: linear-gradient(to right, #000 0%, #ff1744 16%, #ff6d00 33%, #ffd600 50%, #00e676 66%, #2979ff 83%, #d500f9 100%);
+    position: relative;
+  }
+  .slider-thumb {
+    position: absolute;
+    top: 50%;
+    left: 68%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #79747e;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .slider-label { font-size: 11px; color: #79747e; }
+  .dark .slider-label { color: #cac4d0; }
+  .color-result {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #f3edf7;
+    border-radius: 12px;
+  }
+  .dark .color-result { background: #332d41; }
+  .color-dot { width: 28px; height: 28px; border-radius: 50%; background: #2979ff; flex-shrink: 0; }
+  .color-result-text { font-size: 12px; color: #49454f; }
+  .dark .color-result-text { color: #cac4d0; }
+
+  /* ---- OPTION C: M3 seed color pills ---- */
+  .seed-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .seed-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 20px;
+    border: 1.5px solid #cac4d0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #49454f;
+  }
+  .dark .seed-pill { border-color: #49454f; color: #cac4d0; }
+  .seed-pill.selected {
+    border-color: transparent;
+    background: #e8def8;
+    color: #21005d;
+  }
+  .dark .seed-pill.selected { background: #4a4458; color: #d0bcff; }
+  .seed-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
+  .theme-preview {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #f3edf7;
+    font-size: 11px;
+    color: #6750a4;
+    font-weight: 600;
+  }
+  .dark .theme-preview { background: #332d41; color: #d0bcff; }
+
+  .option-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tag-a { background: #fde3cf; color: #b35c00; }
+  .tag-b { background: #d5e3ff; color: #003c8f; }
+  .tag-c { background: #c2f0d6; color: #00410f; }
+</style>
+</head>
+<body>
+
+<h2>Come si sceglie il colore della data?</h2>
+<p class="subtitle">Il colore è il cuore dell'identità visiva di ogni data nella lista</p>
+
+<!-- OPTION A -->
+<div class="section-title">A — Palette di swatches predefiniti</div>
+<p class="note">12–18 colori curati (palette Material You). Tap su uno → colore applicato, live preview immediato. Semplice e veloce.</p>
+<div class="split">
+  <div>
+    <div class="panel">
+      <div class="panel-label">Scegli un colore</div>
+      <div class="palette-grid">
+        <div class="swatch" style="background:#E94560;"></div>
+        <div class="swatch" style="background:#FF6B35;"></div>
+        <div class="swatch" style="background:#FFB300;"></div>
+        <div class="swatch" style="background:#00BFA5;"></div>
+        <div class="swatch selected" style="background:#2979FF;"></div>
+        <div class="swatch" style="background:#AA00FF;"></div>
+        <div class="swatch" style="background:#C51162;"></div>
+        <div class="swatch" style="background:#00897B;"></div>
+        <div class="swatch" style="background:#558B2F;"></div>
+        <div class="swatch" style="background:#6200EA;"></div>
+        <div class="swatch" style="background:#00838F;"></div>
+        <div class="swatch" style="background:#BF360C;"></div>
+      </div>
+      <div class="no-color-btn"><span class="ms">block</span> Nessun colore (usa tema)</div>
+    </div>
+  </div>
+  <div>
+    <div class="panel dark">
+      <div class="panel-label">Scegli un colore</div>
+      <div class="palette-grid">
+        <div class="swatch" style="background:#FF8A80;"></div>
+        <div class="swatch" style="background:#FFAB76;"></div>
+        <div class="swatch" style="background:#FFD54F;"></div>
+        <div class="swatch" style="background:#80CBC4;"></div>
+        <div class="swatch selected" style="background:#82B1FF;"></div>
+        <div class="swatch" style="background:#CE93D8;"></div>
+        <div class="swatch" style="background:#F48FB1;"></div>
+        <div class="swatch" style="background:#4DB6AC;"></div>
+        <div class="swatch" style="background:#AED581;"></div>
+        <div class="swatch" style="background:#B388FF;"></div>
+        <div class="swatch" style="background:#80DEEA;"></div>
+        <div class="swatch" style="background:#FF8A65;"></div>
+      </div>
+      <div class="no-color-btn"><span class="ms">block</span> Nessun colore (usa tema)</div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION B -->
+<div class="section-title">B — Slider colore + luminosità</div>
+<p class="note">Cursore per tonalità (hue) + cursore per luminosità. Libertà completa di scegliere qualsiasi colore. Preview in tempo reale sulla card.</p>
+<div class="split">
+  <div>
+    <div class="panel">
+      <div class="panel-label">Scegli un colore</div>
+      <div class="color-preview-bar"></div>
+      <div class="slider-label">Tonalità</div>
+      <div class="slider-track"><div class="slider-thumb"></div></div>
+      <div class="slider-label" style="margin-top:8px;">Luminosità</div>
+      <div class="slider-track" style="background:linear-gradient(to right,#000,#2979ff,#fff);margin-top:6px;">
+        <div class="slider-thumb" style="left:55%;"></div>
+      </div>
+      <div class="color-result">
+        <div class="color-dot"></div>
+        <div class="color-result-text">Colore selezionato: <strong>#2979FF</strong><br>La card della lista userà questo colore</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="panel dark">
+      <div class="panel-label">Scegli un colore</div>
+      <div class="color-preview-bar"></div>
+      <div class="slider-label">Tonalità</div>
+      <div class="slider-track"><div class="slider-thumb"></div></div>
+      <div class="slider-label" style="margin-top:8px;">Luminosità</div>
+      <div class="slider-track" style="background:linear-gradient(to right,#000,#2979ff,#fff);margin-top:6px;">
+        <div class="slider-thumb" style="left:55%;"></div>
+      </div>
+      <div class="color-result">
+        <div class="color-dot" style="background:#82B1FF;"></div>
+        <div class="color-result-text">Colore selezionato: <strong>#2979FF</strong><br>Dark: la palette si adatta in automatico</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION C -->
+<div class="section-title">C — Palette + "altro" per colore libero</div>
+<p class="note">Meglio del mondo: una riga di colori pronti da toccare subito, più un pulsante "altro" che apre uno slider per chi vuole libertà totale.</p>
+<div class="split">
+  <div>
+    <div class="panel">
+      <div class="panel-label">Scegli un colore</div>
+      <div class="palette-grid" style="grid-template-columns:repeat(6,1fr);margin-bottom:10px;">
+        <div class="swatch" style="background:#E94560;"></div>
+        <div class="swatch" style="background:#FF6B35;"></div>
+        <div class="swatch" style="background:#FFB300;"></div>
+        <div class="swatch selected" style="background:#2979FF;"></div>
+        <div class="swatch" style="background:#AA00FF;"></div>
+        <div class="swatch" style="background:#00BFA5;"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+        <div style="flex:1;height:1px;background:#ece6f0;"></div>
+        <span style="font-size:11px;color:#79747e;">oppure</span>
+        <div style="flex:1;height:1px;background:#ece6f0;"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <div style="background:linear-gradient(135deg,#ff1744,#ff6d00,#ffd600,#00e676,#2979ff,#d500f9);border-radius:12px;padding:8px 16px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);">🎨 Colore libero...</div>
+        <div class="no-color-btn" style="border:1.5px dashed #cac4d0;"><span class="ms">block</span> Tema</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="panel dark">
+      <div class="panel-label">Scegli un colore</div>
+      <div class="palette-grid" style="grid-template-columns:repeat(6,1fr);margin-bottom:10px;">
+        <div class="swatch" style="background:#FF8A80;"></div>
+        <div class="swatch" style="background:#FFAB76;"></div>
+        <div class="swatch" style="background:#FFD54F;"></div>
+        <div class="swatch selected" style="background:#82B1FF;"></div>
+        <div class="swatch" style="background:#CE93D8;"></div>
+        <div class="swatch" style="background:#80CBC4;"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+        <div style="flex:1;height:1px;background:#49454f;"></div>
+        <span style="font-size:11px;color:#79747e;">oppure</span>
+        <div style="flex:1;height:1px;background:#49454f;"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <div style="background:linear-gradient(135deg,#ff1744,#ff6d00,#ffd600,#00e676,#2979ff,#d500f9);border-radius:12px;padding:8px 16px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.3);">🎨 Colore libero...</div>
+        <div class="no-color-btn" style="border:1.5px dashed #49454f;color:#49454f;"><span class="ms">block</span> Tema</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#79747e;margin-top:24px;text-align:center;">
+  In tutti i casi: "nessun colore" → usa il colore dinamico M3 dal wallpaper<br>
+  Dimmi A, B, o C nel terminale
+</p>
+
+</body>
+</html>

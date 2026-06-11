@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import com.asdamp.x_day.model.DateModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -20,29 +21,30 @@ class NotificationScheduler @Inject constructor(
             cancel(model)
             return
         }
-        val intent = notificationIntent(model.id)
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            model.id,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        alarmManager.setExact(AlarmManager.RTC_WAKEUP, model.targetMs, pendingIntent)
+        // Don't schedule alarms in the past
+        if (model.targetMs <= System.currentTimeMillis()) return
+
+        val pendingIntent = buildPendingIntent(model.id) ?: return
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
+            // Exact alarms not permitted by user — fall back to inexact (fires within ~15 min window)
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, model.targetMs, pendingIntent)
+        } else {
+            // Fires at exact time even while device is in Doze mode
+            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, model.targetMs, pendingIntent)
+        }
     }
 
     fun cancel(model: DateModel) {
-        val intent = notificationIntent(model.id)
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            model.id,
-            intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
-        ) ?: return
-        alarmManager.cancel(pendingIntent)
+        buildPendingIntent(model.id, noCreate = true)?.let { alarmManager.cancel(it) }
     }
 
-    private fun notificationIntent(dateId: Int): Intent =
-        Intent(context, NotificationReceiver::class.java).apply {
+    private fun buildPendingIntent(dateId: Int, noCreate: Boolean = false): PendingIntent? {
+        val intent = Intent(context, NotificationReceiver::class.java).apply {
             putExtra("dateId", dateId)
         }
+        val flags = (if (noCreate) PendingIntent.FLAG_NO_CREATE else PendingIntent.FLAG_UPDATE_CURRENT) or
+                PendingIntent.FLAG_IMMUTABLE
+        return PendingIntent.getBroadcast(context, dateId, intent, flags)
+    }
 }

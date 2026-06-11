@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animazioni</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Google Sans', sans-serif; background: #f0ebf8; padding: 24px 20px 60px; color: #1c1b1f; }
+h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.subtitle { font-size: 14px; color: #49454f; margin-bottom: 24px; }
+.section-title { font-size: 15px; font-weight: 700; color: #1c1b1f; margin: 32px 0 6px; padding-bottom: 6px; border-bottom: 2px solid #e8def8; }
+.note { font-size: 12px; color: #79747e; margin-bottom: 14px; }
+
+.demos-row { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.demo-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.demo-label { font-size: 12px; font-weight: 600; color: #49454f; }
+
+/* Phone */
+.phone {
+  width: 160px;
+  height: 300px;
+  background: #1c1b1f;
+  border-radius: 28px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.screen {
+  background: #ECE6F0;
+  border-radius: 22px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* LIST screen */
+.list-screen {
+  position: absolute;
+  inset: 0;
+  background: #ECE6F0;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.list-topbar { height: 28px; display: flex; align-items: center; padding: 0 4px; margin-bottom: 2px; }
+.list-topbar-title { font-size: 13px; font-weight: 700; color: #1c1b1f; flex: 1; }
+.fab { width: 28px; height: 28px; background: #6750a4; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 300; }
+
+.card { border-radius: 16px; padding: 10px 12px; position: relative; overflow: hidden; }
+.card-ghost { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 34px; font-weight: 900; opacity: 0.12; line-height: 1; }
+.card-label { font-size: 7px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+.card-num { font-size: 20px; font-weight: 900; line-height: 1; }
+.card-sub { font-size: 8px; margin-top: 1px; }
+
+/* EDIT screen */
+.edit-screen {
+  position: absolute;
+  inset: 0;
+  background: #ECE6F0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.edit-topbar {
+  padding: 10px 10px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-icon { color: #49454f; font-size: 16px; }
+.edit-title { font-size: 12px; font-weight: 600; color: #1c1b1f; flex: 1; }
+.edit-save { background: #E94560; color: #fff; border-radius: 12px; padding: 3px 8px; font-size: 9px; font-weight: 700; }
+.edit-preview {
+  margin: 0 8px 7px;
+  background: #FFD8D3;
+  border-radius: 14px;
+  padding: 10px 12px;
+  position: relative;
+  overflow: hidden;
+}
+.edit-preview .ghost { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 32px; font-weight: 900; color: #E94560; opacity: 0.12; }
+.preview-label { font-size: 7px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5C0A14; margin-bottom: 2px; }
+.preview-num { font-size: 18px; font-weight: 900; color: #C00100; line-height: 1; }
+.preview-sub { font-size: 8px; color: #8B3A3A; margin-top: 1px; }
+.edit-section {
+  margin: 0 8px 6px;
+  background: #fff;
+  border-radius: 11px;
+  padding: 8px 10px;
+}
+.edit-sec-label { font-size: 7px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #79747e; margin-bottom: 5px; }
+.mock-field { border: 1px solid #cac4d0; border-radius: 7px; padding: 5px 7px; font-size: 9px; color: #49454f; }
+
+/* ===== ANIMATION A: Shared element ===== */
+@keyframes shared-list-out {
+  0% { opacity: 1; transform: scale(1); }
+  40% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(0.92); }
+}
+@keyframes shared-card-expand {
+  0% { border-radius: 16px; transform: scale(0.55) translate(-14px, -100px); opacity: 0.8; }
+  50% { border-radius: 20px; transform: scale(0.85) translate(-4px, -30px); opacity: 1; }
+  100% { border-radius: 0; transform: scale(1) translate(0, 0); opacity: 1; }
+}
+@keyframes shared-edit-in {
+  0% { opacity: 0; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.demo-shared .list-screen { animation: shared-list-out 2s ease-in-out infinite; animation-delay: 0.5s; }
+.demo-shared .hero-card {
+  position: absolute;
+  left: 8px; right: 8px;
+  top: 58px;
+  background: #FFD8D3;
+  border-radius: 16px;
+  padding: 10px 12px;
+  z-index: 5;
+  animation: shared-card-expand 2s cubic-bezier(0.34,1.56,0.64,1) infinite;
+  animation-delay: 0.5s;
+}
+.demo-shared .edit-screen { animation: shared-edit-in 2s ease-in-out infinite; animation-delay: 0.5s; z-index: 4; }
+
+/* ===== ANIMATION B: Slide up ===== */
+@keyframes slide-list-fade {
+  0% { opacity: 1; }
+  30% { opacity: 0.4; }
+  60%, 100% { opacity: 0.4; }
+}
+@keyframes slide-up-in {
+  0% { transform: translateY(100%); }
+  50% { transform: translateY(0%); }
+  100% { transform: translateY(0%); }
+}
+@keyframes slide-up-out {
+  0% { transform: translateY(0%); }
+  80% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+.demo-slide .list-screen { animation: slide-list-fade 2.5s ease-in-out infinite; }
+.demo-slide .edit-screen {
+  animation: slide-up-in 0.7s cubic-bezier(0.4,0,0.2,1) forwards, slide-up-out 0.5s ease-in 1.8s forwards;
+  animation-iteration-count: infinite;
+  border-radius: 22px 22px 0 0;
+  top: auto;
+  height: 85%;
+}
+
+/* ===== ANIMATION C: Scale fade ===== */
+@keyframes scale-list-out {
+  0% { opacity: 1; transform: scale(1); }
+  40% { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+@keyframes scale-edit-in {
+  0% { opacity: 0; transform: scale(0.96); }
+  30% { opacity: 0; transform: scale(0.96); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes scale-edit-out {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.demo-scale .list-screen { animation: scale-list-out 2.5s ease-in-out infinite; }
+.demo-scale .edit-screen {
+  animation: scale-edit-in 2.5s ease-in-out forwards, scale-edit-out 0.4s ease-in 2s forwards;
+  animation-iteration-count: infinite;
+}
+
+/* ===== ANIMATION D: Staggered list entry ===== */
+@keyframes stagger-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.demo-stagger .card:nth-child(1) { animation: stagger-enter 0.4s ease-out 0.1s both; animation-iteration-count: infinite; animation-delay: calc(0.1s + var(--i, 0) * 0.12s); }
+.demo-stagger .card { opacity: 0; animation: stagger-enter 0.5s cubic-bezier(0.34,1.56,0.64,1) both infinite; }
+.demo-stagger .card:nth-child(1) { animation-delay: 0.2s; }
+.demo-stagger .card:nth-child(2) { animation-delay: 0.38s; }
+.demo-stagger .card:nth-child(3) { animation-delay: 0.56s; }
+
+/* FAB pulse */
+@keyframes fab-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); box-shadow: 0 4px 16px rgba(103,80,164,0.5); }
+}
+.demo-stagger .fab { animation: fab-pulse 2s ease-in-out infinite; }
+
+/* Shared-only content visibility */
+.demo-shared .edit-screen .edit-topbar,
+.demo-shared .edit-screen .edit-section { display: none; }
+.demo-shared .edit-screen .edit-preview { margin-top: 0; height: 100%; border-radius: 0; padding: 30px 16px; }
+</style>
+</head>
+<body>
+
+<h2>Animazioni — che feel vuoi?</h2>
+<p class="subtitle">Tutte le demo girano in loop · Guarda e scegli l'energia che vuoi per l'app</p>
+
+<div class="section-title">Transizione lista → schermata modifica</div>
+<p class="note">La più impattante — si vede ogni volta che l'utente tocca una data</p>
+
+<div class="demos-row">
+
+  <!-- A: Shared element -->
+  <div class="demo-wrap">
+    <div class="demo-label">A — Shared element<br><span style="font-weight:400;color:#79747e">La card si espande e diventa la schermata</span></div>
+    <div class="phone">
+      <div class="screen demo-shared">
+        <div class="list-screen">
+          <div class="list-topbar">
+            <span class="list-topbar-title">Le mie date</span>
+            <div class="fab">+</div>
+          </div>
+          <div class="card" style="background:#FFD8D3;">
+            <div class="card-ghost" style="color:#E94560;">127</div>
+            <div class="card-label" style="color:#5C0A14;">LAUREA</div>
+            <div class="card-num" style="color:#C00100;">127 giorni</div>
+            <div class="card-sub" style="color:#8B3A3A;">3 mesi · 27 gg</div>
+          </div>
+          <div class="card" style="background:#D5E3FF;">
+            <div class="card-ghost" style="color:#4A6FBF;">3</div>
+            <div class="card-label" style="color:#001945;">TOKYO</div>
+            <div class="card-num" style="color:#004098;">3 anni fa</div>
+            <div class="card-sub" style="color:#3A4E6B;">1095 giorni</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-ghost" style="color:#E94560;">127</div>
+          <div class="card-label" style="color:#5C0A14;">LAUREA</div>
+          <div class="card-num" style="color:#C00100;">127 giorni</div>
+          <div class="card-sub" style="color:#8B3A3A;">3 mesi · 27 gg</div>
+        </div>
+        <div class="edit-screen">
+          <div class="edit-preview">
+            <div class="ghost">127</div>
+            <div class="preview-label">LAUREA</div>
+            <div class="preview-num">127 giorni</div>
+            <div class="preview-sub">3 mesi · 27 giorni</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Slide up -->
+  <div class="demo-wrap">
+    <div class="demo-label">B — Slide up<br><span style="font-weight:400;color:#79747e">Schermata sale dal basso, stile bottom sheet</span></div>
+    <div class="phone">
+      <div class="screen demo-slide">
+        <div class="list-screen">
+          <div class="list-topbar">
+            <span class="list-topbar-title">Le mie date</span>
+            <div class="fab">+</div>
+          </div>
+          <div class="card" style="background:#FFD8D3;">
+            <div class="card-ghost" style="color:#E94560;">127</div>
+            <div class="card-label" style="color:#5C0A14;">LAUREA</div>
+            <div class="card-num" style="color:#C00100;">127 giorni</div>
+            <div class="card-sub" style="color:#8B3A3A;">3 mesi · 27 gg</div>
+          </div>
+          <div class="card" style="background:#D5E3FF;">
+            <div class="card-ghost" style="color:#4A6FBF;">3</div>
+            <div class="card-label" style="color:#001945;">TOKYO</div>
+            <div class="card-num" style="color:#004098;">3 anni fa</div>
+          </div>
+        </div>
+        <div class="edit-screen">
+          <div class="edit-topbar">
+            <span class="back-icon">←</span>
+            <span class="edit-title">Modifica data</span>
+            <div class="edit-save">SALVA</div>
+          </div>
+          <div class="edit-preview">
+            <div class="ghost">127</div>
+            <div class="preview-label">LAUREA</div>
+            <div class="preview-num">127 giorni</div>
+            <div class="preview-sub">3 mesi · 27 giorni</div>
+          </div>
+          <div class="edit-section">
+            <div class="edit-sec-label">Nome evento</div>
+            <div class="mock-field">Laurea</div>
+          </div>
+          <div class="edit-section">
+            <div class="edit-sec-label">Colore · Data e ora</div>
+            <div style="font-size:8px;color:#79747e;">...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: Scale fade -->
+  <div class="demo-wrap">
+    <div class="demo-label">C — Fade + scale<br><span style="font-weight:400;color:#79747e">Dissolve con leggero ingrandimento, stile M3</span></div>
+    <div class="phone">
+      <div class="screen demo-scale">
+        <div class="list-screen">
+          <div class="list-topbar">
+            <span class="list-topbar-title">Le mie date</span>
+            <div class="fab">+</div>
+          </div>
+          <div class="card" style="background:#FFD8D3;">
+            <div class="card-ghost" style="color:#E94560;">127</div>
+            <div class="card-label" style="color:#5C0A14;">LAUREA</div>
+            <div class="card-num" style="color:#C00100;">127 giorni</div>
+            <div class="card-sub" style="color:#8B3A3A;">3 mesi · 27 gg</div>
+          </div>
+          <div class="card" style="background:#D5E3FF;">
+            <div class="card-ghost" style="color:#4A6FBF;">3</div>
+            <div class="card-label" style="color:#001945;">TOKYO</div>
+            <div class="card-num" style="color:#004098;">3 anni fa</div>
+          </div>
+        </div>
+        <div class="edit-screen">
+          <div class="edit-topbar">
+            <span class="back-icon">←</span>
+            <span class="edit-title">Modifica data</span>
+            <div class="edit-save">SALVA</div>
+          </div>
+          <div class="edit-preview">
+            <div class="ghost">127</div>
+            <div class="preview-label">LAUREA</div>
+            <div class="preview-num">127 giorni</div>
+            <div class="preview-sub">3 mesi · 27 giorni</div>
+          </div>
+          <div class="edit-section">
+            <div class="edit-sec-label">Nome evento</div>
+            <div class="mock-field">Laurea</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-title" style="margin-top:36px;">Entrata degli elementi nella lista</div>
+<p class="note">Animazione "staggered" — le card entrano una dopo l'altra con spring bounce</p>
+<div class="demos-row">
+  <div class="demo-wrap">
+    <div class="demo-label">Staggered spring entry<br><span style="font-weight:400;color:#79747e">Ogni card sale con leggero rimbalzo, in sequenza</span></div>
+    <div class="phone">
+      <div class="screen demo-stagger">
+        <div class="list-screen" style="animation:none;opacity:1;">
+          <div class="list-topbar">
+            <span class="list-topbar-title">Le mie date</span>
+            <div class="fab">+</div>
+          </div>
+          <div class="card" style="background:#FFD8D3;">
+            <div class="card-ghost" style="color:#E94560;">127</div>
+            <div class="card-label" style="color:#5C0A14;">LAUREA</div>
+            <div class="card-num" style="color:#C00100;">127 giorni</div>
+            <div class="card-sub" style="color:#8B3A3A;">3 mesi · 27 gg</div>
+          </div>
+          <div class="card" style="background:#D5E3FF;">
+            <div class="card-ghost" style="color:#4A6FBF;">3</div>
+            <div class="card-label" style="color:#001945;">TOKYO</div>
+            <div class="card-num" style="color:#004098;">3 anni fa</div>
+          </div>
+          <div class="card" style="background:#C2F0D6;">
+            <div class="card-ghost" style="color:#0A8A4E;">45</div>
+            <div class="card-label" style="color:#00210E;">ANNIVERSARIO</div>
+            <div class="card-num" style="color:#006D33;">45 giorni</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#79747e;margin-top:24px;text-align:center;">
+  Per la transizione lista→modifica: dimmi A, B o C<br>
+  Lo staggered entry sulla lista è già incluso nel design — dimmi se lo vuoi o no
+</p>
+
+</body>
+</html>

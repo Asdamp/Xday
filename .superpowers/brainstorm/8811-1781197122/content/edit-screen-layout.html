@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Screen Layout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800;900&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Google Sans', sans-serif; background: #f0ebf8; padding: 24px 20px 48px; color: #1c1b1f; }
+h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.subtitle { font-size: 14px; color: #49454f; margin-bottom: 24px; }
+.section-title { font-size: 15px; font-weight: 700; color: #1c1b1f; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e8def8; }
+
+.ms { font-family: 'Material Symbols Rounded'; font-size: 20px; line-height: 1; vertical-align: middle; }
+.ms-sm { font-family: 'Material Symbols Rounded'; font-size: 16px; line-height: 1; vertical-align: middle; }
+
+/* Phone frame */
+.phone {
+  width: 240px;
+  background: #1c1b1f;
+  border-radius: 36px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  display: inline-block;
+}
+.phone-screen {
+  background: #ECE6F0;
+  border-radius: 26px;
+  overflow: hidden;
+  height: 500px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.phone-screen::-webkit-scrollbar { display: none; }
+.phone-screen.dark { background: #141218; }
+
+/* TopBar */
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px 8px;
+  gap: 10px;
+  background: #ECE6F0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.phone-screen.dark .topbar { background: #141218; }
+.topbar-icon { color: #49454f; font-family: 'Material Symbols Rounded'; font-size: 22px; }
+.phone-screen.dark .topbar-icon { color: #cac4d0; }
+.topbar-title { font-size: 14px; font-weight: 600; color: #1c1b1f; flex: 1; }
+.phone-screen.dark .topbar-title { color: #e6e0e9; }
+.topbar-save {
+  background: #E94560;
+  color: #fff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Preview card inside edit screen */
+.preview-card {
+  margin: 0 10px 10px;
+  border-radius: 20px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.preview-card .ghost-num {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+  font-weight: 900;
+  opacity: 0.12;
+  line-height: 1;
+}
+.preview-card .ev-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+.preview-card .ev-num { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.preview-card .ev-sub { font-size: 10px; margin-top: 2px; }
+
+/* Form sections */
+.form-section {
+  margin: 0 10px 8px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.phone-screen.dark .form-section { background: #2b2930; }
+.sec-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #79747e; margin-bottom: 8px; }
+.phone-screen.dark .sec-label { color: #938f99; }
+
+/* Text input mock */
+.mock-input {
+  border: 1.5px solid #cac4d0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #49454f;
+  background: transparent;
+  width: 100%;
+}
+.phone-screen.dark .mock-input { border-color: #49454f; color: #cac4d0; }
+.input-label { font-size: 9px; color: #79747e; margin-bottom: 4px; }
+.phone-screen.dark .input-label { color: #938f99; }
+
+/* Date time row */
+.dt-row {
+  display: flex;
+  gap: 6px;
+}
+.dt-chip {
+  flex: 1;
+  background: #f3edf7;
+  border-radius: 10px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.phone-screen.dark .dt-chip { background: #332d41; }
+.dt-chip .ms-sm { color: #6750a4; }
+.phone-screen.dark .dt-chip .ms-sm { color: #d0bcff; }
+.dt-text { font-size: 11px; font-weight: 500; color: #1c1b1f; }
+.phone-screen.dark .dt-text { color: #e6e0e9; }
+
+/* Icon grid (time units) */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.unit-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.unit-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed #cac4d0;
+  font-family: 'Material Symbols Rounded';
+  font-size: 14px;
+  color: #cac4d0;
+}
+.phone-screen.dark .unit-icon { border-color: #49454f; color: #49454f; }
+.unit-btn.on .unit-icon { background: #FFD8D3; border: none; color: #C00100; }
+.phone-screen.dark .unit-btn.on .unit-icon { background: #4A0B0B; color: #FF8A80; }
+.unit-lbl { font-size: 7px; font-weight: 600; color: #cac4d0; text-transform: uppercase; }
+.phone-screen.dark .unit-lbl { color: #49454f; }
+.unit-btn.on .unit-lbl { color: #5C0A14; }
+.phone-screen.dark .unit-btn.on .unit-lbl { color: #FFBAB1; }
+
+/* Swatches */
+.swatch-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sw {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.sw.selected {
+  outline: 2.5px solid #1c1b1f;
+  outline-offset: 2px;
+}
+.phone-screen.dark .sw.selected { outline-color: #e6e0e9; }
+
+/* Save button */
+.save-btn {
+  margin: 6px 10px 14px;
+  background: #E94560;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Layout B: no preview card, header has color strip */
+.color-header {
+  background: #FFD8D3;
+  padding: 14px 14px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.phone-screen.dark .color-header { background: #4A0B0B; }
+.header-back { color: #5C0A14; font-family: 'Material Symbols Rounded'; font-size: 22px; margin-top: 2px; }
+.phone-screen.dark .header-back { color: #FFBAB1; }
+.header-title { font-size: 15px; font-weight: 700; color: #5C0A14; flex: 1; }
+.phone-screen.dark .header-title { color: #FFBAB1; }
+.header-save-btn {
+  background: #C00100;
+  color: #fff;
+  border-radius: 16px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.phones-row { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+.phone-label { text-align: center; font-size: 12px; font-weight: 600; color: #49454f; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<h2>Layout schermata aggiunta / modifica</h2>
+<p class="subtitle">Due approcci per organizzare nome, data, unità tempo e colore</p>
+
+<!-- LAYOUT A -->
+<div class="section-title">A — Preview card live in cima</div>
+<p style="font-size:12px;color:#79747e;margin-bottom:16px;">La card mostra in tempo reale come apparirà nella lista mentre l'utente compila. Sezioni separate sotto.</p>
+
+<div class="phones-row">
+  <!-- Light -->
+  <div>
+    <div class="phone-label">☀️ Light</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="topbar">
+          <span class="topbar-icon">arrow_back</span>
+          <span class="topbar-title">Nuova data</span>
+          <div class="topbar-save">SALVA</div>
+        </div>
+
+        <!-- Live preview card -->
+        <div class="preview-card" style="background:#FFD8D3;margin-top:2px;">
+          <div class="ghost-num" style="color:#E94560;">127</div>
+          <div class="ev-label" style="color:#5C0A14;">LAUREA</div>
+          <div class="ev-num" style="color:#C00100;">127 giorni</div>
+          <div class="ev-sub" style="color:#8B3A3A;">3 mesi · 27 giorni</div>
+        </div>
+
+        <!-- Nome -->
+        <div class="form-section">
+          <div class="sec-label">Nome evento</div>
+          <div class="mock-input">Laurea</div>
+        </div>
+
+        <!-- Data e ora -->
+        <div class="form-section">
+          <div class="sec-label">Data e ora</div>
+          <div class="dt-row">
+            <div class="dt-chip">
+              <span class="ms-sm">calendar_today</span>
+              <span class="dt-text">15 Apr 2025</span>
+            </div>
+            <div class="dt-chip">
+              <span class="ms-sm">schedule</span>
+              <span class="dt-text">10:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colore -->
+        <div class="form-section">
+          <div class="sec-label">Colore</div>
+          <div class="swatch-row">
+            <div class="sw selected" style="background:#E94560;"></div>
+            <div class="sw" style="background:#FF6B35;"></div>
+            <div class="sw" style="background:#FFB300;"></div>
+            <div class="sw" style="background:#00BFA5;"></div>
+            <div class="sw" style="background:#2979FF;"></div>
+            <div class="sw" style="background:#AA00FF;"></div>
+            <div class="sw" style="background:#C51162;"></div>
+            <div class="sw" style="background:#00897B;"></div>
+          </div>
+        </div>
+
+        <!-- Unità tempo -->
+        <div class="form-section">
+          <div class="sec-label">Mostra il tempo in</div>
+          <div class="icon-grid">
+            <div class="unit-btn on">
+              <div class="unit-icon">event</div>
+              <span class="unit-lbl">Anni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">calendar_month</div>
+              <span class="unit-lbl">Mesi</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">date_range</div>
+              <span class="unit-lbl">Sett.</span>
+            </div>
+            <div class="unit-btn on">
+              <div class="unit-icon">today</div>
+              <span class="unit-lbl">Giorni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">schedule</div>
+              <span class="unit-lbl">Ore</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">timer</div>
+              <span class="unit-lbl">Min.</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">hourglass_bottom</div>
+              <span class="unit-lbl">Sec.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="save-btn">SALVA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark -->
+  <div>
+    <div class="phone-label">🌙 Dark</div>
+    <div class="phone">
+      <div class="phone-screen dark">
+        <div class="topbar">
+          <span class="topbar-icon">arrow_back</span>
+          <span class="topbar-title">Nuova data</span>
+          <div class="topbar-save">SALVA</div>
+        </div>
+
+        <div class="preview-card" style="background:#4A0B0B;margin-top:2px;">
+          <div class="ghost-num" style="color:#FF8A80;">127</div>
+          <div class="ev-label" style="color:#FFBAB1;">LAUREA</div>
+          <div class="ev-num" style="color:#FF8A80;">127 giorni</div>
+          <div class="ev-sub" style="color:#CC8A80;">3 mesi · 27 giorni</div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Nome evento</div>
+          <div class="mock-input">Laurea</div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Data e ora</div>
+          <div class="dt-row">
+            <div class="dt-chip">
+              <span class="ms-sm">calendar_today</span>
+              <span class="dt-text">15 Apr 2025</span>
+            </div>
+            <div class="dt-chip">
+              <span class="ms-sm">schedule</span>
+              <span class="dt-text">10:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Colore</div>
+          <div class="swatch-row">
+            <div class="sw selected" style="background:#FF8A80;"></div>
+            <div class="sw" style="background:#FFAB76;"></div>
+            <div class="sw" style="background:#FFD54F;"></div>
+            <div class="sw" style="background:#80CBC4;"></div>
+            <div class="sw" style="background:#82B1FF;"></div>
+            <div class="sw" style="background:#CE93D8;"></div>
+            <div class="sw" style="background:#F48FB1;"></div>
+            <div class="sw" style="background:#4DB6AC;"></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Mostra il tempo in</div>
+          <div class="icon-grid">
+            <div class="unit-btn on">
+              <div class="unit-icon">event</div>
+              <span class="unit-lbl">Anni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">calendar_month</div>
+              <span class="unit-lbl">Mesi</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">date_range</div>
+              <span class="unit-lbl">Sett.</span>
+            </div>
+            <div class="unit-btn on">
+              <div class="unit-icon">today</div>
+              <span class="unit-lbl">Giorni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">schedule</div>
+              <span class="unit-lbl">Ore</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">timer</div>
+              <span class="unit-lbl">Min.</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">hourglass_bottom</div>
+              <span class="unit-lbl">Sec.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="save-btn">SALVA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT B -->
+<div class="section-title" style="margin-top:32px;">B — Header colorato + form compatta</div>
+<p style="font-size:12px;color:#79747e;margin-bottom:16px;">L'header prende il colore della data. Niente preview card separata — il colore è già visibile nell'header. Form più compatta sotto.</p>
+
+<div class="phones-row">
+  <!-- Light -->
+  <div>
+    <div class="phone-label">☀️ Light</div>
+    <div class="phone">
+      <div class="phone-screen">
+
+        <div class="color-header">
+          <span class="header-back">arrow_back</span>
+          <span class="header-title">Nuova data</span>
+          <div class="header-save-btn">SALVA</div>
+        </div>
+
+        <!-- Nome + colore in unica sezione -->
+        <div class="form-section" style="margin-top:10px;">
+          <div class="sec-label">Nome evento</div>
+          <div class="mock-input" style="margin-bottom:10px;">Laurea</div>
+          <div class="sec-label">Colore</div>
+          <div class="swatch-row">
+            <div class="sw selected" style="background:#E94560;"></div>
+            <div class="sw" style="background:#FF6B35;"></div>
+            <div class="sw" style="background:#FFB300;"></div>
+            <div class="sw" style="background:#00BFA5;"></div>
+            <div class="sw" style="background:#2979FF;"></div>
+            <div class="sw" style="background:#AA00FF;"></div>
+            <div class="sw" style="background:#C51162;"></div>
+            <div class="sw" style="background:#00897B;"></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Data e ora</div>
+          <div class="dt-row">
+            <div class="dt-chip">
+              <span class="ms-sm">calendar_today</span>
+              <span class="dt-text">15 Apr 2025</span>
+            </div>
+            <div class="dt-chip">
+              <span class="ms-sm">schedule</span>
+              <span class="dt-text">10:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Mostra il tempo in</div>
+          <div class="icon-grid">
+            <div class="unit-btn on">
+              <div class="unit-icon" style="background:#FFD8D3;border:none;color:#C00100;">event</div>
+              <span class="unit-lbl" style="color:#5C0A14;">Anni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">calendar_month</div>
+              <span class="unit-lbl">Mesi</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">date_range</div>
+              <span class="unit-lbl">Sett.</span>
+            </div>
+            <div class="unit-btn on">
+              <div class="unit-icon" style="background:#FFD8D3;border:none;color:#C00100;">today</div>
+              <span class="unit-lbl" style="color:#5C0A14;">Giorni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">schedule</div>
+              <span class="unit-lbl">Ore</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">timer</div>
+              <span class="unit-lbl">Min.</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">hourglass_bottom</div>
+              <span class="unit-lbl">Sec.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="save-btn">SALVA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark -->
+  <div>
+    <div class="phone-label">🌙 Dark</div>
+    <div class="phone">
+      <div class="phone-screen dark">
+
+        <div class="color-header">
+          <span class="header-back">arrow_back</span>
+          <span class="header-title">Nuova data</span>
+          <div class="header-save-btn">SALVA</div>
+        </div>
+
+        <div class="form-section" style="margin-top:10px;">
+          <div class="sec-label">Nome evento</div>
+          <div class="mock-input" style="margin-bottom:10px;">Laurea</div>
+          <div class="sec-label">Colore</div>
+          <div class="swatch-row">
+            <div class="sw selected" style="background:#FF8A80;"></div>
+            <div class="sw" style="background:#FFAB76;"></div>
+            <div class="sw" style="background:#FFD54F;"></div>
+            <div class="sw" style="background:#80CBC4;"></div>
+            <div class="sw" style="background:#82B1FF;"></div>
+            <div class="sw" style="background:#CE93D8;"></div>
+            <div class="sw" style="background:#F48FB1;"></div>
+            <div class="sw" style="background:#4DB6AC;"></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Data e ora</div>
+          <div class="dt-row">
+            <div class="dt-chip">
+              <span class="ms-sm">calendar_today</span>
+              <span class="dt-text">15 Apr 2025</span>
+            </div>
+            <div class="dt-chip">
+              <span class="ms-sm">schedule</span>
+              <span class="dt-text">10:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-label">Mostra il tempo in</div>
+          <div class="icon-grid">
+            <div class="unit-btn on">
+              <div class="unit-icon" style="background:#4A0B0B;border:none;color:#FF8A80;">event</div>
+              <span class="unit-lbl" style="color:#FFBAB1;">Anni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">calendar_month</div>
+              <span class="unit-lbl">Mesi</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">date_range</div>
+              <span class="unit-lbl">Sett.</span>
+            </div>
+            <div class="unit-btn on">
+              <div class="unit-icon" style="background:#4A0B0B;border:none;color:#FF8A80;">today</div>
+              <span class="unit-lbl" style="color:#FFBAB1;">Giorni</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">schedule</div>
+              <span class="unit-lbl">Ore</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">timer</div>
+              <span class="unit-lbl">Min.</span>
+            </div>
+            <div class="unit-btn">
+              <div class="unit-icon">hourglass_bottom</div>
+              <span class="unit-lbl">Sec.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="save-btn">SALVA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#79747e;margin-top:24px;text-align:center;">
+  A = preview card live che si aggiorna mentre scrivi e cambi colore<br>
+  B = header colorato senza preview separata, form più compatta<br><br>
+  Dimmi A o B nel terminale
+</p>
+
+</body>
+</html>

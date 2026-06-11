@@ -1,0 +1,239 @@
+<h2>Come si selezionano i parametri tempo?</h2>
+<p class="subtitle">Anni · Mesi · Settimane · Giorni · Ore · Minuti · Secondi — da switch anonimi a qualcosa di più bello</p>
+
+<div class="cards">
+
+  <!-- Option A: Filter Chips M3 -->
+  <div class="card" data-choice="chips" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ECE6F0;padding:16px;min-height:240px;">
+      <!-- Light version -->
+      <div style="background:#fff;border-radius:20px;padding:16px;margin-bottom:10px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#49454F;text-transform:uppercase;margin-bottom:10px;">MOSTRA IL TEMPO IN</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <!-- Selected chips -->
+          <div style="background:#E8DEF8;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:none;">
+            <span style="color:#6750A4;font-size:14px;">✓</span>
+            <span style="font-size:13px;font-weight:500;color:#21005D;">Anni</span>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #CAC4D0;">
+            <span style="font-size:13px;font-weight:500;color:#49454F;">Mesi</span>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #CAC4D0;">
+            <span style="font-size:13px;font-weight:500;color:#49454F;">Settimane</span>
+          </div>
+          <div style="background:#E8DEF8;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;">
+            <span style="color:#6750A4;font-size:14px;">✓</span>
+            <span style="font-size:13px;font-weight:500;color:#21005D;">Giorni</span>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #CAC4D0;">
+            <span style="font-size:13px;font-weight:500;color:#49454F;">Ore</span>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #CAC4D0;">
+            <span style="font-size:13px;font-weight:500;color:#49454F;">Minuti</span>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #CAC4D0;">
+            <span style="font-size:13px;font-weight:500;color:#49454F;">Secondi</span>
+          </div>
+        </div>
+      </div>
+      <!-- Dark version -->
+      <div style="background:#2B2930;border-radius:20px;padding:16px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#CAC4D0;text-transform:uppercase;margin-bottom:10px;">MOSTRA IL TEMPO IN</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <div style="background:#4A4458;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;">
+            <span style="color:#D0BCFF;font-size:14px;">✓</span>
+            <span style="font-size:13px;font-weight:500;color:#D0BCFF;">Anni</span>
+          </div>
+          <div style="background:transparent;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #49454F;">
+            <span style="font-size:13px;font-weight:500;color:#CAC4D0;">Mesi</span>
+          </div>
+          <div style="background:transparent;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #49454F;">
+            <span style="font-size:13px;font-weight:500;color:#CAC4D0;">Settimane</span>
+          </div>
+          <div style="background:#4A4458;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;">
+            <span style="color:#D0BCFF;font-size:14px;">✓</span>
+            <span style="font-size:13px;font-weight:500;color:#D0BCFF;">Giorni</span>
+          </div>
+          <div style="background:transparent;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #49454F;">
+            <span style="font-size:13px;font-weight:500;color:#CAC4D0;">Ore</span>
+          </div>
+          <div style="background:transparent;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #49454F;">
+            <span style="font-size:13px;font-weight:500;color:#CAC4D0;">Minuti</span>
+          </div>
+          <div style="background:transparent;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px;border:1px solid #49454F;">
+            <span style="font-size:13px;font-weight:500;color:#CAC4D0;">Secondi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Filter Chips M3</h3>
+      <p>Chip compatti in flusso libero (wrap). Click li attiva con animazione fill + checkmark. Stile nativo M3, si adatta bene a qualsiasi schermo.</p>
+    </div>
+  </div>
+
+  <!-- Option B: Icon toggle grid -->
+  <div class="card" data-choice="icon-grid" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ECE6F0;padding:16px;min-height:240px;">
+      <!-- Light -->
+      <div style="background:#fff;border-radius:20px;padding:16px;margin-bottom:10px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#49454F;text-transform:uppercase;margin-bottom:12px;">MOSTRA IL TEMPO IN</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;">
+          <!-- A=anni, selected -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:36px;height:36px;background:#E8DEF8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;">📅</div>
+            <span style="font-size:9px;color:#21005D;font-weight:600;">Anni</span>
+          </div>
+          <!-- M=mesi, not selected -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;">
+            <div style="width:36px;height:36px;background:#F3EDF7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #CAC4D0;">🗓</div>
+            <span style="font-size:9px;color:#49454F;">Mesi</span>
+          </div>
+          <!-- S=settimane, not selected -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;">
+            <div style="width:36px;height:36px;background:#F3EDF7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #CAC4D0;">📆</div>
+            <span style="font-size:9px;color:#49454F;">Sett.</span>
+          </div>
+          <!-- G=giorni, selected -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:36px;height:36px;background:#E8DEF8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;">☀️</div>
+            <span style="font-size:9px;color:#21005D;font-weight:600;">Giorni</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;">
+            <div style="width:36px;height:36px;background:#F3EDF7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #CAC4D0;">🕐</div>
+            <span style="font-size:9px;color:#49454F;">Ore</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;">
+            <div style="width:36px;height:36px;background:#F3EDF7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #CAC4D0;">⏱</div>
+            <span style="font-size:9px;color:#49454F;">Min.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.4;">
+            <div style="width:36px;height:36px;background:#F3EDF7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #CAC4D0;">⏲</div>
+            <span style="font-size:9px;color:#49454F;">Sec.</span>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:#888;text-align:center;">Countdown: <strong>2 anni · 47 giorni</strong></div>
+      </div>
+      <!-- Dark -->
+      <div style="background:#2B2930;border-radius:20px;padding:16px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#CAC4D0;text-transform:uppercase;margin-bottom:12px;">MOSTRA IL TEMPO IN</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:36px;height:36px;background:#4A4458;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;">📅</div>
+            <span style="font-size:9px;color:#D0BCFF;font-weight:600;">Anni</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.35;">
+            <div style="width:36px;height:36px;background:#332D41;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #49454F;">🗓</div>
+            <span style="font-size:9px;color:#CAC4D0;">Mesi</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.35;">
+            <div style="width:36px;height:36px;background:#332D41;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #49454F;">📆</div>
+            <span style="font-size:9px;color:#CAC4D0;">Sett.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:36px;height:36px;background:#4A4458;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;">☀️</div>
+            <span style="font-size:9px;color:#D0BCFF;font-weight:600;">Giorni</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.35;">
+            <div style="width:36px;height:36px;background:#332D41;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #49454F;">🕐</div>
+            <span style="font-size:9px;color:#CAC4D0;">Ore</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.35;">
+            <div style="width:36px;height:36px;background:#332D41;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #49454F;">⏱</div>
+            <span style="font-size:9px;color:#CAC4D0;">Min.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.35;">
+            <div style="width:36px;height:36px;background:#332D41;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1.5px dashed #49454F;">⏲</div>
+            <span style="font-size:9px;color:#CAC4D0;">Sec.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Griglia icone toggle</h3>
+      <p>7 pulsanti icona in fila, attivi = filled colored, inattivi = trasparente tratteggiato. Visivamente immediato. Anteprima del risultato sotto.</p>
+    </div>
+  </div>
+
+  <!-- Option C: Segmented horizontal with color tint -->
+  <div class="card" data-choice="pill-row" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ECE6F0;padding:16px;min-height:240px;">
+      <!-- Light -->
+      <div style="background:#fff;border-radius:20px;padding:16px;margin-bottom:10px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#49454F;text-transform:uppercase;margin-bottom:12px;">MOSTRA IL TEMPO IN</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div style="background:#FFD8D3;border-radius:20px;padding:8px 14px;text-align:center;">
+            <div style="font-size:18px;margin-bottom:2px;">📅</div>
+            <div style="font-size:10px;font-weight:700;color:#5C0A14;">ANNI</div>
+          </div>
+          <div style="background:#F3EDF7;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #CAC4D0;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">🗓</div>
+            <div style="font-size:10px;font-weight:600;color:#CAC4D0;">MESI</div>
+          </div>
+          <div style="background:#F3EDF7;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #CAC4D0;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">📆</div>
+            <div style="font-size:10px;font-weight:600;color:#CAC4D0;">SETT.</div>
+          </div>
+          <div style="background:#FFD8D3;border-radius:20px;padding:8px 14px;text-align:center;">
+            <div style="font-size:18px;margin-bottom:2px;">☀️</div>
+            <div style="font-size:10px;font-weight:700;color:#5C0A14;">GIORNI</div>
+          </div>
+          <div style="background:#F3EDF7;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #CAC4D0;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">🕐</div>
+            <div style="font-size:10px;font-weight:600;color:#CAC4D0;">ORE</div>
+          </div>
+          <div style="background:#F3EDF7;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #CAC4D0;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">⏱</div>
+            <div style="font-size:10px;font-weight:600;color:#CAC4D0;">MIN.</div>
+          </div>
+          <div style="background:#F3EDF7;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #CAC4D0;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">⏲</div>
+            <div style="font-size:10px;font-weight:600;color:#CAC4D0;">SEC.</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:#888;">I pill attivi prendono il colore della data scelta dall'utente</div>
+      </div>
+      <!-- Dark -->
+      <div style="background:#2B2930;border-radius:20px;padding:16px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#CAC4D0;text-transform:uppercase;margin-bottom:12px;">MOSTRA IL TEMPO IN</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div style="background:#4A0B0B;border-radius:20px;padding:8px 14px;text-align:center;">
+            <div style="font-size:18px;margin-bottom:2px;">📅</div>
+            <div style="font-size:10px;font-weight:700;color:#FF8A80;">ANNI</div>
+          </div>
+          <div style="background:#332D41;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #49454F;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">🗓</div>
+            <div style="font-size:10px;font-weight:600;color:#49454F;">MESI</div>
+          </div>
+          <div style="background:#332D41;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #49454F;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">📆</div>
+            <div style="font-size:10px;font-weight:600;color:#49454F;">SETT.</div>
+          </div>
+          <div style="background:#4A0B0B;border-radius:20px;padding:8px 14px;text-align:center;">
+            <div style="font-size:18px;margin-bottom:2px;">☀️</div>
+            <div style="font-size:10px;font-weight:700;color:#FF8A80;">GIORNI</div>
+          </div>
+          <div style="background:#332D41;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #49454F;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">🕐</div>
+            <div style="font-size:10px;font-weight:600;color:#49454F;">ORE</div>
+          </div>
+          <div style="background:#332D41;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #49454F;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">⏱</div>
+            <div style="font-size:10px;font-weight:600;color:#49454F;">MIN.</div>
+          </div>
+          <div style="background:#332D41;border-radius:20px;padding:8px 14px;text-align:center;border:1.5px dashed #49454F;">
+            <div style="font-size:18px;margin-bottom:2px;opacity:0.4;">⏲</div>
+            <div style="font-size:10px;font-weight:600;color:#49454F;">SEC.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Pill con icona + colore data</h3>
+      <p>Pill arrotondati con icona sopra e label sotto. I pill attivi prendono il tonal container del colore scelto per la data. Tap = spring animation.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px;text-align:center;">Clicca la tua preferenza · Puoi anche dire "mix di A e C" o simili</p>

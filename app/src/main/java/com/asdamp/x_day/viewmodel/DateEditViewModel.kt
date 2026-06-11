@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.asdamp.x_day.model.DateModel
+import com.asdamp.x_day.notification.NotificationScheduler
 import com.asdamp.x_day.repository.DateRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,6 +16,7 @@ import javax.inject.Inject
 @HiltViewModel
 class DateEditViewModel @Inject constructor(
     private val repository: DateRepository,
+    private val notificationScheduler: NotificationScheduler,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -48,18 +50,22 @@ class DateEditViewModel @Inject constructor(
 
     fun save() {
         viewModelScope.launch {
+            val model = _date.value
             if (isNew) {
-                repository.createDate(_date.value)
+                repository.createDate(model)
             } else {
-                repository.updateDate(_date.value)
+                repository.updateDate(model)
             }
+            notificationScheduler.schedule(model)
             _isSaved.value = true
         }
     }
 
     fun delete() {
         viewModelScope.launch {
-            repository.deleteDate(_date.value)
+            val model = _date.value
+            notificationScheduler.cancel(model)
+            repository.deleteDate(model)
             _isSaved.value = true
         }
     }

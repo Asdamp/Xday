@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icon Grid — Material Symbols</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Display:wght@700;900&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Google Sans', system-ui, sans-serif;
+    background: #f4f0f8;
+    padding: 24px 20px 40px;
+    color: #1c1b1f;
+  }
+  h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; color: #1c1b1f; }
+  .subtitle { font-size: 14px; color: #49454f; margin-bottom: 24px; }
+
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    transition: font-variation-settings 0.2s ease;
+  }
+  .ms-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .theme-panel {
+    background: #fff;
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.07);
+  }
+  .theme-panel.dark {
+    background: #2b2930;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.3);
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #49454f;
+    margin-bottom: 14px;
+  }
+  .dark .section-label { color: #cac4d0; }
+
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+
+  .unit-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .unit-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed #cac4d0;
+    background: transparent;
+    transition: all 0.2s ease;
+    color: #cac4d0;
+  }
+  .unit-btn.active .unit-icon {
+    background: #e8def8;
+    border: none;
+    color: #6750a4;
+  }
+  .unit-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #cac4d0;
+    transition: color 0.2s;
+  }
+  .unit-btn.active .unit-label { color: #21005d; }
+
+  /* Dark variants */
+  .dark .unit-icon {
+    border-color: #49454f;
+    color: #49454f;
+  }
+  .dark .unit-btn.active .unit-icon {
+    background: #4a4458;
+    border: none;
+    color: #d0bcff;
+  }
+  .dark .unit-label { color: #49454f; }
+  .dark .unit-btn.active .unit-label { color: #d0bcff; }
+
+  /* Preview row */
+  .preview {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #f3edf7;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #49454f;
+    text-align: center;
+  }
+  .preview strong { color: #6750a4; }
+  .dark .preview { background: #332d41; color: #cac4d0; }
+  .dark .preview strong { color: #d0bcff; }
+
+  /* Color-tinted variant */
+  .tinted .unit-btn.active .unit-icon {
+    background: #FFD8D3;
+    color: #C00100;
+  }
+  .tinted .unit-btn.active .unit-label { color: #5C0A14; }
+  .dark.tinted .unit-btn.active .unit-icon {
+    background: #4A0B0B;
+    color: #FF8A80;
+  }
+  .dark.tinted .unit-btn.active .unit-label { color: #FFBAB1; }
+
+  .row-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #49454f;
+    margin: 20px 0 10px;
+  }
+
+  .note {
+    font-size: 12px;
+    color: #79747e;
+    margin-top: 6px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1c1b1f;
+    margin: 24px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e8def8;
+  }
+</style>
+</head>
+<body>
+
+<h2>Griglia icone toggle — Material Symbols Rounded</h2>
+<p class="subtitle">Tutte le icone dalla stessa libreria Google · Stesso peso, stesso stile ottico, stesso tratto</p>
+
+<!-- VARIANTE 1: Colore M3 viola (default theme) -->
+<div class="section-title">Variante 1 — Tonal M3 viola (colore tema app)</div>
+<p class="note" style="margin-bottom:12px;">Quando l'utente non ha ancora scelto un colore, i toggle attivi usano il colore primario del tema</p>
+<div class="split">
+  <div>
+    <div class="row-label">☀️ Light</div>
+    <div class="theme-panel">
+      <div class="section-label">Mostra il tempo in</div>
+      <div class="icon-grid">
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">event</span></div>
+          <span class="unit-label">Anni</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">calendar_month</span></div>
+          <span class="unit-label">Mesi</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">date_range</span></div>
+          <span class="unit-label">Sett.</span>
+        </div>
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">today</span></div>
+          <span class="unit-label">Giorni</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">schedule</span></div>
+          <span class="unit-label">Ore</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">timer</span></div>
+          <span class="unit-label">Min.</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">hourglass_bottom</span></div>
+          <span class="unit-label">Sec.</span>
+        </div>
+      </div>
+      <div class="preview">Countdown: <strong>2 anni · 47 giorni</strong></div>
+    </div>
+  </div>
+  <div>
+    <div class="row-label">🌙 Dark</div>
+    <div class="theme-panel dark">
+      <div class="section-label">Mostra il tempo in</div>
+      <div class="icon-grid">
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">event</span></div>
+          <span class="unit-label">Anni</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">calendar_month</span></div>
+          <span class="unit-label">Mesi</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">date_range</span></div>
+          <span class="unit-label">Sett.</span>
+        </div>
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">today</span></div>
+          <span class="unit-label">Giorni</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">schedule</span></div>
+          <span class="unit-label">Ore</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">timer</span></div>
+          <span class="unit-label">Min.</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">hourglass_bottom</span></div>
+          <span class="unit-label">Sec.</span>
+        </div>
+      </div>
+      <div class="preview">Countdown: <strong>2 anni · 47 giorni</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- VARIANTE 2: Tinted con colore data (rosso) -->
+<div class="section-title">Variante 2 — Tinted con colore della data</div>
+<p class="note" style="margin-bottom:12px;">I toggle attivi prendono il colore tonal della data (es. rosso → container rosso chiaro). La card della data in lista avrà lo stesso colore.</p>
+<div class="split">
+  <div>
+    <div class="row-label">☀️ Light · colore data = rosso</div>
+    <div class="theme-panel tinted">
+      <div class="section-label">Mostra il tempo in</div>
+      <div class="icon-grid">
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">event</span></div>
+          <span class="unit-label">Anni</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">calendar_month</span></div>
+          <span class="unit-label">Mesi</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">date_range</span></div>
+          <span class="unit-label">Sett.</span>
+        </div>
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">today</span></div>
+          <span class="unit-label">Giorni</span>
+        </div>
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">schedule</span></div>
+          <span class="unit-label">Ore</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">timer</span></div>
+          <span class="unit-label">Min.</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">hourglass_bottom</span></div>
+          <span class="unit-label">Sec.</span>
+        </div>
+      </div>
+      <div class="preview">Countdown: <strong style="color:#C00100;">1 anno · 47 giorni · 3 ore</strong></div>
+    </div>
+  </div>
+  <div>
+    <div class="row-label">🌙 Dark · colore data = rosso</div>
+    <div class="theme-panel dark tinted">
+      <div class="section-label">Mostra il tempo in</div>
+      <div class="icon-grid">
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">event</span></div>
+          <span class="unit-label">Anni</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">calendar_month</span></div>
+          <span class="unit-label">Mesi</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">date_range</span></div>
+          <span class="unit-label">Sett.</span>
+        </div>
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">today</span></div>
+          <span class="unit-label">Giorni</span>
+        </div>
+        <div class="unit-btn active">
+          <div class="unit-icon"><span class="material-symbols-rounded ms-filled">schedule</span></div>
+          <span class="unit-label">Ore</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">timer</span></div>
+          <span class="unit-label">Min.</span>
+        </div>
+        <div class="unit-btn">
+          <div class="unit-icon"><span class="material-symbols-rounded">hourglass_bottom</span></div>
+          <span class="unit-label">Sec.</span>
+        </div>
+      </div>
+      <div class="preview dark">Countdown: <strong style="color:#FF8A80;">1 anno · 47 giorni · 3 ore</strong></div>
+    </div>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#79747e;margin-top:20px;text-align:center;">
+  Icone: Material Symbols Rounded · Stessa famiglia, stesso peso ottico per tutte e 7 le unità<br>
+  <span style="margin-top:4px;display:block;">Dimmi nel terminale quale variante preferisci (1 = viola tema / 2 = colore data)</span>
+</p>
+
+</body>
+</html>

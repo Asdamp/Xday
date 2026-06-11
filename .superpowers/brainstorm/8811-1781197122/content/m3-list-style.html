@@ -1,0 +1,136 @@
+<h2>Lista date — stile Material You</h2>
+<p class="subtitle">Ogni data ha il suo colore scelto dall'utente. M3 usa "tonal containers" — no gradienti duri, tinte generate automaticamente.</p>
+
+<div class="cards">
+
+  <!-- Option A: Card full-width tonal, countdown grande -->
+  <div class="card" data-choice="tonal-big" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ECE6F0;padding:14px;min-height:280px;display:flex;flex-direction:column;gap:10px;">
+
+      <div style="background:#FFD8D3;border-radius:28px;padding:18px 20px;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:56px;font-weight:900;color:#E94560;opacity:0.18;line-height:1;">127</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:#5C0A14;text-transform:uppercase;margin-bottom:2px;">LAUREA</div>
+        <div style="font-size:36px;font-weight:800;color:#C00100;line-height:1.1;">127</div>
+        <div style="font-size:13px;color:#5C0A14;font-weight:500;">giorni mancanti</div>
+        <div style="font-size:11px;color:#8B3A3A;margin-top:2px;">3 mesi · 27 giorni</div>
+      </div>
+
+      <div style="background:#D5E3FF;border-radius:28px;padding:18px 20px;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:56px;font-weight:900;color:#4A6FBF;opacity:0.18;line-height:1;">3</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:#001945;text-transform:uppercase;margin-bottom:2px;">VIAGGIO TOKYO</div>
+        <div style="font-size:36px;font-weight:800;color:#004098;line-height:1.1;">3 anni fa</div>
+        <div style="font-size:11px;color:#3A4E6B;margin-top:2px;">1095 giorni</div>
+      </div>
+
+      <div style="background:#C2F0D6;border-radius:28px;padding:18px 20px;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:56px;font-weight:900;color:#0A8A4E;opacity:0.18;line-height:1;">45</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:#00210E;text-transform:uppercase;margin-bottom:2px;">ANNIVERSARIO</div>
+        <div style="font-size:36px;font-weight:800;color:#006D33;line-height:1.1;">45</div>
+        <div style="font-size:13px;color:#00210E;font-weight:500;">giorni mancanti</div>
+        <div style="font-size:11px;color:#2A5C3A;margin-top:2px;">6 settimane · 3 giorni</div>
+      </div>
+
+    </div>
+    <div class="card-body">
+      <h3>A — Tonal grande</h3>
+      <p>Card a larghezza piena, numero countdown grande in trasparenza sullo sfondo. Tonal container M3. Bordi molto arrotondati (28dp).</p>
+    </div>
+  </div>
+
+  <!-- Option B: Two-column grid, compact -->
+  <div class="card" data-choice="grid-compact" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ECE6F0;padding:14px;min-height:280px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+        <div style="background:#FFD8D3;border-radius:24px;padding:14px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#5C0A14;text-transform:uppercase;margin-bottom:6px;">LAUREA</div>
+          <div style="font-size:30px;font-weight:900;color:#C00100;line-height:1;">127</div>
+          <div style="font-size:11px;color:#5C0A14;margin-top:2px;">giorni</div>
+          <div style="margin-top:8px;background:#E94560;height:3px;border-radius:4px;width:40%;"></div>
+        </div>
+
+        <div style="background:#D5E3FF;border-radius:24px;padding:14px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#001945;text-transform:uppercase;margin-bottom:6px;">TOKYO</div>
+          <div style="font-size:30px;font-weight:900;color:#004098;line-height:1;">3</div>
+          <div style="font-size:11px;color:#001945;margin-top:2px;">anni fa</div>
+          <div style="margin-top:8px;background:#4A6FBF;height:3px;border-radius:4px;width:60%;"></div>
+        </div>
+
+        <div style="background:#C2F0D6;border-radius:24px;padding:14px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#00210E;text-transform:uppercase;margin-bottom:6px;">ANNIVERSARIO</div>
+          <div style="font-size:30px;font-weight:900;color:#006D33;line-height:1;">45</div>
+          <div style="font-size:11px;color:#00210E;margin-top:2px;">giorni</div>
+          <div style="margin-top:8px;background:#0A8A4E;height:3px;border-radius:4px;width:30%;"></div>
+        </div>
+
+        <div style="background:#EDE0FF;border-radius:24px;padding:14px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#21005E;text-transform:uppercase;margin-bottom:6px;">COMPLEANNO</div>
+          <div style="font-size:30px;font-weight:900;color:#6200EE;line-height:1;">8</div>
+          <div style="font-size:11px;color:#21005E;margin-top:2px;">giorni</div>
+          <div style="margin-top:8px;background:#9C27B0;height:3px;border-radius:4px;width:80%;"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Griglia 2 colonne</h3>
+      <p>Card compatte in griglia. Più date visibili subito. Piccola barra colorata come indicatore visivo.</p>
+    </div>
+  </div>
+
+  <!-- Option C: List with color stripe + big countdown -->
+  <div class="card" data-choice="stripe-list" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ECE6F0;padding:14px;min-height:280px;display:flex;flex-direction:column;gap:8px;">
+
+      <div style="background:#fff;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 1px 8px rgba(0,0,0,0.08);">
+        <div style="width:6px;background:#E94560;flex-shrink:0;"></div>
+        <div style="background:#FFD8D3;flex:1;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#5C0A14;text-transform:uppercase;">LAUREA</div>
+            <div style="font-size:13px;color:#8B3A3A;margin-top:2px;">3 mesi · 27 giorni</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:34px;font-weight:900;color:#C00100;line-height:1;">127</div>
+            <div style="font-size:11px;color:#5C0A14;">giorni</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 1px 8px rgba(0,0,0,0.08);">
+        <div style="width:6px;background:#4A6FBF;flex-shrink:0;"></div>
+        <div style="background:#D5E3FF;flex:1;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#001945;text-transform:uppercase;">VIAGGIO TOKYO</div>
+            <div style="font-size:13px;color:#3A4E6B;margin-top:2px;">1095 giorni fa</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:34px;font-weight:900;color:#004098;line-height:1;">3</div>
+            <div style="font-size:11px;color:#001945;">anni fa</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 1px 8px rgba(0,0,0,0.08);">
+        <div style="width:6px;background:#0A8A4E;flex-shrink:0;"></div>
+        <div style="background:#C2F0D6;flex:1;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#00210E;text-transform:uppercase;">ANNIVERSARIO</div>
+            <div style="font-size:13px;color:#2A5C3A;margin-top:2px;">6 settimane · 3 giorni</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:34px;font-weight:900;color:#006D33;line-height:1;">45</div>
+            <div style="font-size:11px;color:#00210E;">giorni</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="card-body">
+      <h3>C — Lista con striscia</h3>
+      <p>Lista verticale con sfondo tonal + striscia colorata a sinistra. Numero grande a destra. Più informazione visibile per ogni card.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px;text-align:center;">Tutti usano palette tonali M3 · Clicca quello che ti convince di più</p>
