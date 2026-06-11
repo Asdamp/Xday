@@ -43,9 +43,10 @@ fun DateWidgetCard(date: DateModel, isDark: Boolean) {
         if (date.color == -1) 0xFF6200EE.toInt() else date.color, isDark
     )
     val containerColor   = ColorProvider(containerInt.toComposeColor())
-    val onContainerColor = ColorProvider(onContainerInt.toComposeColor())
-    val ghostColor       = ColorProvider(onContainerInt.toComposeColor().copy(alpha = 0.12f))
-    val dateAlphaColor   = ColorProvider(onContainerInt.toComposeColor().copy(alpha = 0.45f))
+    val onContainerCompose = onContainerInt.toComposeColor()
+    val onContainerColor = ColorProvider(onContainerCompose)
+    val ghostColor       = ColorProvider(onContainerCompose.copy(alpha = 0.12f))
+    val dateAlphaColor   = ColorProvider(onContainerCompose.copy(alpha = 0.45f))
 
     val dateStr = dateFormatter.format(
         Instant.ofEpochMilli(date.targetMs).atZone(ZoneId.systemDefault()).toLocalDate()
@@ -70,7 +71,11 @@ fun DateWidgetCard(date: DateModel, isDark: Boolean) {
     val ghostNum = when {
         date.showYears   && tc.years   > 0 -> tc.years.toString()
         date.showMonths  && tc.months  > 0 -> tc.months.toString()
+        date.showWeeks   && tc.weeks   > 0 -> tc.weeks.toString()
         date.showDays    && tc.days    > 0 -> tc.days.toString()
+        date.showHours   && tc.hours   > 0 -> tc.hours.toString()
+        date.showMinutes && tc.minutes > 0 -> tc.minutes.toString()
+        date.showSeconds                   -> tc.seconds.toString()
         else -> ""
     }
 
