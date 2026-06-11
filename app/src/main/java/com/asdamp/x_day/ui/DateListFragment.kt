@@ -17,6 +17,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.asdamp.x_day.R
 import com.asdamp.x_day.databinding.FragmentDateListBinding
 import com.asdamp.x_day.model.SortMode
@@ -61,6 +62,14 @@ class DateListFragment : Fragment() {
 
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
+
+        binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                val fab = binding.fab as? com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                if (dy > 10) fab?.shrink()
+                else if (dy < -10) fab?.extend()
+            }
+        })
 
         binding.fab.setOnClickListener {
             findNavController().navigate(R.id.action_dateList_to_newDate)
