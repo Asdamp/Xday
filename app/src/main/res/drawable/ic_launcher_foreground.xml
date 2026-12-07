@@ -1,21 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="147.5"
-    android:viewportHeight="147.5">
-  <group android:translateX="44.25"
-      android:translateY="44.25">
-    <path
-        android:pathData="M46,35c-6.617,0 -12,5.383 -12,12s5.383,12 12,12s12,-5.383 12,-12S52.617,35 46,35zM46,57c-5.514,0 -10,-4.486 -10,-10s4.486,-10 10,-10s10,4.486 10,10S51.514,57 46,57z"
-        android:fillColor="#1E88E5"/>
-    <path
-        android:pathData="M52,46h-5v-5c0,-0.553 -0.447,-1 -1,-1s-1,0.447 -1,1v6c0,0.553 0.447,1 1,1h6c0.553,0 1,-0.447 1,-1S52.553,46 52,46z"
-        android:fillColor="#1E88E5"/>
-    <path
-        android:pathData="M53,5c0,-0.552 -0.448,-1 -1,-1h-5V1c0,-0.553 -0.448,-1 -1,-1h-7c-0.552,0 -1,0.447 -1,1v3H16V1c0,-0.553 -0.448,-1 -1,-1H8C7.448,0 7,0.447 7,1v3H2C1.448,4 1,4.448 1,5v9h52V5zM14,5v3H9V5V2h5V5zM45,5v3h-5V5V2h5V5z"
-        android:fillColor="#1E88E5"/>
-    <path
-        android:pathData="M46,32c2.528,0 4.908,0.635 7,1.743v-3.565V17c0,-0.553 -0.448,-1 -1,-1H2c-0.552,0 -1,0.447 -1,1v39c0,0.553 0.448,1 1,1h32.851C32.465,54.343 31,50.844 31,47C31,38.729 37.729,32 46,32zM38,22h8v8h-4.515H38V22zM16,50H8v-8h8V50zM16,40H8v-8h8V40zM16,30H8v-8h8V30zM26,50h-7h-1v-8h8V50zM26,40h-8v-8h8V40zM26,30h-8v-8h1h7V30zM28,22h7h1v8h-8V22z"
-        android:fillColor="#1E88E5"/>
-  </group>
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Same artwork as the 2019 Play Store icon (blue calendar + clock), redrawn.
+         Scaled 0.92 around the artwork centre so it sits inside the adaptive-icon safe zone. -->
+    <group android:pivotX="56" android:pivotY="55.5" android:scaleX="0.92" android:scaleY="0.92"
+        android:translateX="-2" android:translateY="-1.5">
+        <!-- Calendar page; the header line is cut out -->
+        <path android:fillColor="#1E87E3" android:fillType="evenOdd" android:pathData="M36,34 H66 A6,6 0 0 1 72,40 V70 A6,6 0 0 1 66,76 H36 A6,6 0 0 1 30,70 V40 A6,6 0 0 1 36,34 Z M30,44.5 H72 V46.5 H30 Z" />
+        <!-- Day cells -->
+        <path android:fillColor="#FFFFFF" android:pathData="M36.8,49 H39.2 A1.8,1.8 0 0 1 41,50.8 V53.2 A1.8,1.8 0 0 1 39.2,55 H36.8 A1.8,1.8 0 0 1 35,53.2 V50.8 A1.8,1.8 0 0 1 36.8,49 Z M45.8,49 H48.2 A1.8,1.8 0 0 1 50,50.8 V53.2 A1.8,1.8 0 0 1 48.2,55 H45.8 A1.8,1.8 0 0 1 44,53.2 V50.8 A1.8,1.8 0 0 1 45.8,49 Z M54.8,49 H57.2 A1.8,1.8 0 0 1 59,50.8 V53.2 A1.8,1.8 0 0 1 57.2,55 H54.8 A1.8,1.8 0 0 1 53,53.2 V50.8 A1.8,1.8 0 0 1 54.8,49 Z M63.8,49 H66.2 A1.8,1.8 0 0 1 68,50.8 V53.2 A1.8,1.8 0 0 1 66.2,55 H63.8 A1.8,1.8 0 0 1 62,53.2 V50.8 A1.8,1.8 0 0 1 63.8,49 Z M36.8,58 H39.2 A1.8,1.8 0 0 1 41,59.8 V62.2 A1.8,1.8 0 0 1 39.2,64 H36.8 A1.8,1.8 0 0 1 35,62.2 V59.8 A1.8,1.8 0 0 1 36.8,58 Z M45.8,58 H48.2 A1.8,1.8 0 0 1 50,59.8 V62.2 A1.8,1.8 0 0 1 48.2,64 H45.8 A1.8,1.8 0 0 1 44,62.2 V59.8 A1.8,1.8 0 0 1 45.8,58 Z M54.8,58 H57.2 A1.8,1.8 0 0 1 59,59.8 V62.2 A1.8,1.8 0 0 1 57.2,64 H54.8 A1.8,1.8 0 0 1 53,62.2 V59.8 A1.8,1.8 0 0 1 54.8,58 Z M63.8,58 H66.2 A1.8,1.8 0 0 1 68,59.8 V62.2 A1.8,1.8 0 0 1 66.2,64 H63.8 A1.8,1.8 0 0 1 62,62.2 V59.8 A1.8,1.8 0 0 1 63.8,58 Z M36.8,67 H39.2 A1.8,1.8 0 0 1 41,68.8 V71.2 A1.8,1.8 0 0 1 39.2,73 H36.8 A1.8,1.8 0 0 1 35,71.2 V68.8 A1.8,1.8 0 0 1 36.8,67 Z M45.8,67 H48.2 A1.8,1.8 0 0 1 50,68.8 V71.2 A1.8,1.8 0 0 1 48.2,73 H45.8 A1.8,1.8 0 0 1 44,71.2 V68.8 A1.8,1.8 0 0 1 45.8,67 Z M54.8,67 H57.2 A1.8,1.8 0 0 1 59,68.8 V71.2 A1.8,1.8 0 0 1 57.2,73 H54.8 A1.8,1.8 0 0 1 53,71.2 V68.8 A1.8,1.8 0 0 1 54.8,67 Z M63.8,67 H66.2 A1.8,1.8 0 0 1 68,68.8 V71.2 A1.8,1.8 0 0 1 66.2,73 H63.8 A1.8,1.8 0 0 1 62,71.2 V68.8 A1.8,1.8 0 0 1 63.8,67 Z" />
+        <path android:fillColor="#1E87E3" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M40.0,29 H40.0 A2.5,2.5 0 0 1 42.5,31.5 V36.5 A2.5,2.5 0 0 1 40.0,39 H40.0 A2.5,2.5 0 0 1 37.5,36.5 V31.5 A2.5,2.5 0 0 1 40.0,29 Z" />
+        <path android:fillColor="#1E87E3" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M62.0,29 H62.0 A2.5,2.5 0 0 1 64.5,31.5 V36.5 A2.5,2.5 0 0 1 62.0,39 H62.0 A2.5,2.5 0 0 1 59.5,36.5 V31.5 A2.5,2.5 0 0 1 62.0,29 Z" />
+        <!-- Clock badge, detached from the page by a ring of background colour -->
+        <path android:fillColor="#FFFFFF" android:pathData="M54.5,70 A15.5,15.5 0 1 1 85.5,70 A15.5,15.5 0 1 1 54.5,70 Z" />
+        <path android:fillColor="#1E87E3" android:pathData="M58,70 A12,12 0 1 1 82,70 A12,12 0 1 1 58,70 Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M70,62.5 V70 H76" />
+    </group>
 </vector>

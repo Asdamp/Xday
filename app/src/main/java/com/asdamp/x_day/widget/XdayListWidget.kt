@@ -1,11 +1,13 @@
 package com.asdamp.x_day.widget
 
+import com.asdamp.x_day.R
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.provideContent
@@ -15,6 +17,8 @@ import androidx.glance.layout.padding
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.asdamp.x_day.model.DateModel
+import com.asdamp.x_day.model.SortMode
+import com.asdamp.x_day.model.sortedFor
 import com.asdamp.x_day.ui.isDarkTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.first
@@ -27,7 +31,11 @@ class XdayListWidget : GlanceAppWidget() {
                 context.applicationContext,
                 WidgetEntryPoint::class.java,
             )
-            entryPoint.dateRepository().getAllDates().first()
+            val prefs = entryPoint.appPreferences()
+            entryPoint.dateRepository().getAllDates().first().sortedFor(
+                SortMode.fromOrdinal(prefs.sortMode.first()),
+                prefs.sortReversed.first(),
+            )
         } catch (e: Exception) {
             emptyList()
         }
@@ -43,7 +51,7 @@ class XdayListWidget : GlanceAppWidget() {
         if (dates.isEmpty()) {
             Column(modifier = GlanceModifier.fillMaxSize().padding(16.dp)) {
                 Text(
-                    text = "Nessuna data",
+                    text = LocalContext.current.getString(R.string.nessunaData_empty_view),
                     style = TextStyle(fontSize = 14.sp),
                 )
             }

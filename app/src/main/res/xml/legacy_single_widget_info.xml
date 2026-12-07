@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keeps pre-2.0 single-date widgets alive. Hidden from the picker on API 28+. -->
+<appwidget-provider
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="180dp"
+    android:minHeight="40dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:previewImage="@drawable/widget_preview_single"
+    android:configure="com.asdamp.x_day.widget.WidgetSingleConfigActivity"
+    android:widgetFeatures="hide_from_picker"
+    tools:targetApi="28" />

@@ -75,6 +75,17 @@
                     android:layout_marginTop="2dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvPreviewCountdown"
+                    app:layout_constraintEnd_toStartOf="@id/tvPreviewGhost" />
+
+                <TextView
+                    android:id="@+id/tvPreviewDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:alpha="0.45"
+                    android:layout_marginTop="6dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvPreviewSubtitle"
                     app:layout_constraintEnd_toStartOf="@id/tvPreviewGhost"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
@@ -100,7 +111,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="NOME EVENTO"
+                    android:text="@string/section_event_name"
+                    android:textAllCaps="true"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.15"
@@ -142,7 +154,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DATA E ORA"
+                    android:text="@string/section_date_time"
+                    android:textAllCaps="true"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.15"
@@ -163,7 +176,7 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         app:chipIcon="@drawable/ic_ms_today"
-                        android:text="Seleziona data" />
+                        android:text="@string/seleziona_data" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipTime"
@@ -172,7 +185,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         app:chipIcon="@drawable/ic_ms_schedule"
-                        android:text="Seleziona ora" />
+                        android:text="@string/seleziona_ora" />
 
                 </LinearLayout>
             </LinearLayout>
@@ -197,7 +210,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="COLORE"
+                    android:text="@string/section_color"
+                    android:textAllCaps="true"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.15"
@@ -207,14 +221,17 @@
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:scrollbars="none">
 
                     <LinearLayout
                         android:id="@+id/llSwatches"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical" />
+                        android:clipChildren="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" />
 
                 </HorizontalScrollView>
             </LinearLayout>
@@ -239,7 +256,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="MOSTRA IL TEMPO IN"
+                    android:text="@string/section_show_time_in"
+                    android:textAllCaps="true"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.15"

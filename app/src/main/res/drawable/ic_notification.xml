@@ -1,27 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Notification icon: calendar with a clock overlay.
-    Must be a pure white silhouette — the system colorizes notification icons.
--->
+<!-- Notification icon: the launcher artwork (calendar + clock) as a white silhouette,
+     mapped from the 108-unit launcher grid onto 24dp. The system tints it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-
-    <!-- Calendar body -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M19,3h-1V1h-2v2H8V1H6v2H5C3.89,3 3,3.9 3,5v14c0,1.1 0.9,2 2,2h5.5C10.19,20.5 10,20 10,19c0,-2.76 2.24,-5 5,-5 1.32,0 2.52,0.51 3.42,1.34L19,15V5C19,3.9 18.1,3 19,3zM5,8h14v2H5V8z" />
-
-    <!-- Clock face (overlaid bottom-right) -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M15,12c-2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5 -2.24,-5 -5,-5zM15,20c-1.65,0 -3,-1.35 -3,-3s1.35,-3 3,-3 3,1.35 3,3 -1.35,3 -3,3z" />
-
-    <!-- Clock hands -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M15.5,14h-1v4l2.5,1.5 0.5,-0.87 -2,-1.2z" />
-
+    <group android:scaleX="0.383" android:scaleY="0.383" android:translateX="-10.118" android:translateY="-9.735">
+        <group>
+            <!-- Cuts the clock gap and the ring gaps out of the page -->
+            <clip-path android:pathData="M0,0 H108 V108 H0 Z M54.5,70 A15.5,15.5 0 1 0 85.5,70 A15.5,15.5 0 1 0 54.5,70 Z M40.0,28 A3.5,3.5 0 0 0 36.5,31.5 V36.5 A3.5,3.5 0 0 0 40.0,40 H40.0 A3.5,3.5 0 0 0 43.5,36.5 V31.5 A3.5,3.5 0 0 0 40.0,28 Z M62.0,28 A3.5,3.5 0 0 0 58.5,31.5 V36.5 A3.5,3.5 0 0 0 62.0,40 H62.0 A3.5,3.5 0 0 0 65.5,36.5 V31.5 A3.5,3.5 0 0 0 62.0,28 Z" />
+            <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M36,34 H66 A6,6 0 0 1 72,40 V70 A6,6 0 0 1 66,76 H36 A6,6 0 0 1 30,70 V40 A6,6 0 0 1 36,34 Z M30,44.5 H72 V46.5 H30 Z M36.8,49 H39.2 A1.8,1.8 0 0 1 41,50.8 V53.2 A1.8,1.8 0 0 1 39.2,55 H36.8 A1.8,1.8 0 0 1 35,53.2 V50.8 A1.8,1.8 0 0 1 36.8,49 Z M45.8,49 H48.2 A1.8,1.8 0 0 1 50,50.8 V53.2 A1.8,1.8 0 0 1 48.2,55 H45.8 A1.8,1.8 0 0 1 44,53.2 V50.8 A1.8,1.8 0 0 1 45.8,49 Z M54.8,49 H57.2 A1.8,1.8 0 0 1 59,50.8 V53.2 A1.8,1.8 0 0 1 57.2,55 H54.8 A1.8,1.8 0 0 1 53,53.2 V50.8 A1.8,1.8 0 0 1 54.8,49 Z M63.8,49 H66.2 A1.8,1.8 0 0 1 68,50.8 V53.2 A1.8,1.8 0 0 1 66.2,55 H63.8 A1.8,1.8 0 0 1 62,53.2 V50.8 A1.8,1.8 0 0 1 63.8,49 Z M36.8,58 H39.2 A1.8,1.8 0 0 1 41,59.8 V62.2 A1.8,1.8 0 0 1 39.2,64 H36.8 A1.8,1.8 0 0 1 35,62.2 V59.8 A1.8,1.8 0 0 1 36.8,58 Z M45.8,58 H48.2 A1.8,1.8 0 0 1 50,59.8 V62.2 A1.8,1.8 0 0 1 48.2,64 H45.8 A1.8,1.8 0 0 1 44,62.2 V59.8 A1.8,1.8 0 0 1 45.8,58 Z M54.8,58 H57.2 A1.8,1.8 0 0 1 59,59.8 V62.2 A1.8,1.8 0 0 1 57.2,64 H54.8 A1.8,1.8 0 0 1 53,62.2 V59.8 A1.8,1.8 0 0 1 54.8,58 Z M63.8,58 H66.2 A1.8,1.8 0 0 1 68,59.8 V62.2 A1.8,1.8 0 0 1 66.2,64 H63.8 A1.8,1.8 0 0 1 62,62.2 V59.8 A1.8,1.8 0 0 1 63.8,58 Z M36.8,67 H39.2 A1.8,1.8 0 0 1 41,68.8 V71.2 A1.8,1.8 0 0 1 39.2,73 H36.8 A1.8,1.8 0 0 1 35,71.2 V68.8 A1.8,1.8 0 0 1 36.8,67 Z M45.8,67 H48.2 A1.8,1.8 0 0 1 50,68.8 V71.2 A1.8,1.8 0 0 1 48.2,73 H45.8 A1.8,1.8 0 0 1 44,71.2 V68.8 A1.8,1.8 0 0 1 45.8,67 Z M54.8,67 H57.2 A1.8,1.8 0 0 1 59,68.8 V71.2 A1.8,1.8 0 0 1 57.2,73 H54.8 A1.8,1.8 0 0 1 53,71.2 V68.8 A1.8,1.8 0 0 1 54.8,67 Z M63.8,67 H66.2 A1.8,1.8 0 0 1 68,68.8 V71.2 A1.8,1.8 0 0 1 66.2,73 H63.8 A1.8,1.8 0 0 1 62,71.2 V68.8 A1.8,1.8 0 0 1 63.8,67 Z" />
+        </group>
+        <path android:fillColor="#FFFFFF" android:pathData="M40.0,29 H40.0 A2.5,2.5 0 0 1 42.5,31.5 V36.5 A2.5,2.5 0 0 1 40.0,39 H40.0 A2.5,2.5 0 0 1 37.5,36.5 V31.5 A2.5,2.5 0 0 1 40.0,29 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M62.0,29 H62.0 A2.5,2.5 0 0 1 64.5,31.5 V36.5 A2.5,2.5 0 0 1 62.0,39 H62.0 A2.5,2.5 0 0 1 59.5,36.5 V31.5 A2.5,2.5 0 0 1 62.0,29 Z" />
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M58,70 A12,12 0 1 1 82,70 A12,12 0 1 1 58,70 Z M68.6,62.5 A1.4,1.4 0 0 1 71.4,62.5 V68.6 H76 A1.4,1.4 0 0 1 76,71.4 H70 A1.4,1.4 0 0 1 68.6,70 Z" />
+    </group>
 </vector>

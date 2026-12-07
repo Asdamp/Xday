@@ -2,12 +2,9 @@ package com.asdamp.x_day.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.MenuProvider
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -23,6 +20,7 @@ import com.asdamp.x_day.databinding.FragmentDateListBinding
 import com.asdamp.x_day.model.SortMode
 import com.asdamp.x_day.viewmodel.DateListViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -57,8 +55,9 @@ class DateListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as androidx.appcompat.app.AppCompatActivity)
-            .setSupportActionBar(binding.toolbar)
+        // Wait for RecyclerView items to be laid out before starting the return transition
+        postponeEnterTransition()
+        binding.recyclerView.doOnPreDraw { startPostponedEnterTransition() }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
@@ -75,21 +74,34 @@ class DateListFragment : Fragment() {
             findNavController().navigate(R.id.action_dateList_to_newDate)
         }
 
-        requireActivity().addMenuProvider(object : MenuProvider {
-            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-                menuInflater.inflate(R.menu.menu_date_list, menu)
-            }
+        binding.btnAbout.setOnClickListener {
+            findNavController().navigate(R.id.action_dateList_to_about)
+        }
 
-            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-                return when (menuItem.itemId) {
-                    R.id.action_sort_time -> { viewModel.setSortMode(SortMode.TIME); true }
-                    R.id.action_sort_alpha -> { viewModel.setSortMode(SortMode.ALPHABETICAL); true }
-                    R.id.action_sort_color -> { viewModel.setSortMode(SortMode.COLOR); true }
-                    R.id.action_about -> { findNavController().navigate(R.id.action_dateList_to_about); true }
-                    else -> false
+        binding.chipGroupSort.setOnCheckedStateChangeListener { _, checkedIds ->
+            val mode = when (checkedIds.firstOrNull()) {
+                R.id.chipSortAlpha -> SortMode.ALPHABETICAL
+                R.id.chipSortColor -> SortMode.COLOR
+                else -> SortMode.TIME
+            }
+            viewModel.setSortMode(mode)
+        }
+
+        // Sync chip state with current sort mode
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.sortMode.collect { mode ->
+                    val chipId = when (mode) {
+                        SortMode.ALPHABETICAL -> R.id.chipSortAlpha
+                        SortMode.COLOR -> R.id.chipSortColor
+                        SortMode.TIME -> R.id.chipSortTime
+                    }
+                    if (binding.chipGroupSort.checkedChipId != chipId) {
+                        binding.chipGroupSort.check(chipId)
+                    }
                 }
             }
-        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -97,6 +109,16 @@ class DateListFragment : Fragment() {
                     adapter.submitList(dates)
                     binding.tvEmpty.isVisible = dates.isEmpty()
                     if (dates.isNotEmpty()) animateListEntry()
+                }
+            }
+        }
+
+        // Drives live countdown display independently of data changes
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    delay(1_000L)
+                    adapter.tick()
                 }
             }
         }

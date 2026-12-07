@@ -1,0 +1,33 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build and deploy ads flavor to Play Store beta"
+  lane :beta do
+    gradle(
+      task: "bundle",
+      flavor: "Ads",
+      build_type: "Release",
+      print_command: true
+    )
+
+    sign_apk(
+      keystore_path: ENV["KEYSTORE_PATH"],
+      alias: ENV["KEY_ALIAS"],
+      storepass: ENV["KEY_STORE_PASSWORD"],
+      keypass: ENV["KEY_PASSWORD"],
+      signed_apk_path: "app/build/outputs/bundle/adsRelease/app-ads-release-signed.aab"
+    )
+
+    upload_to_play_store(
+      package_name: "com.asdamp.x_day",
+      track: "beta",
+      aab: "app/build/outputs/bundle/adsRelease/app-ads-release-signed.aab",
+      json_key: ENV.fetch("SERVICE_ACCOUNT_JSON", "service_account.json"),
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

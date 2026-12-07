@@ -30,95 +30,123 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 | Flavor | Package ID | Behavior |
 |--------|-----------|----------|
-| `ads`  | `com.asdamp.x_day` | Shows AdMob banner ads |
+| `ads`  | `com.asdamp.x_day` | Initializes AdMob (no banner in the current UI) |
 | `full` | `com.asdamp.x_dayAdFree` | No ads; `AdView` visibility is set to `GONE` |
-
-Ad loading is gated in `UserInfoUtility.loadAd()` by checking `BuildConfig.FLAVOR.equals("ads")`.
 
 ## Architecture Overview
 
-This is a traditional Activity-based Android app with no MVVM/MVP layers. There is no dependency injection, no ViewModel, no LiveData, no Room.
+Modern MVVM Android app: Hilt DI, Room, Navigation Component, Kotlin Coroutines/Flow, Glance widgets.
 
 ### Core Data Model
 
-**`Data`** (`com.asdamp.x_day.Data`) — the central model class. It extends `GregorianCalendar` (the target date IS a calendar) and implements `Parcelable` for Activity-to-Activity passing. Key fields:
-- `millisecondiIniziali`: the creation timestamp in milliseconds — this is the **primary key** used as unique identifier everywhere (in the DB and for equality checks). It is NOT the target date itself.
-- `descrizione`: optional user-set label
-- `color`: ARGB int
-- `tipo` (`PeriodType` from Joda-Time): which time units (years/months/weeks/days/hours/minutes/seconds) to display in the countdown
-- `notifica`: whether a notification alarm is set
-- `image`: nullable `Uri` to a user-picked photo
+**`DateModel`** (`com.asdamp.x_day.model.DateModel`) — plain Kotlin data class. Key fields:
+- `id`: auto-increment Room PK (Int)
+- `targetMs`: the target date/time in milliseconds
+- `createdAtMs`: creation timestamp (kept for migration traceability)
+- `description`: optional user label
+- `color`: ARGB int; `-1` means "no color chosen" → UI falls back to M3 theme primary
+- `notificationEnabled`: whether an AlarmManager alarm is scheduled
+- `imageUri`: nullable String URI to a user-picked photo
+- `showYears/Months/Weeks/Days/Hours/Minutes/Seconds`: which time units to display
 
-`Data.aggiorna(context)` computes the time distance string (e.g. "2 years 3 months") using Joda-Time's `Period`.
+`DateModel.computeTimeComponents()` computes the time breakdown using `java.time` (no Joda-Time).
+`DateModel.isPast` is a computed property: `targetMs < System.currentTimeMillis()`.
 
-### Global Singleton
-
-**`Costanti`** (`com.asdamp.x_day.Costanti`) — initialized once in `MainApplication.initSingletons()`. Holds:
-- The `DBAdapter` instance (accessed everywhere via `Costanti.getDB()`)
-- Locale-aware `DateFormat` and `TimeFormat` instances
-- Result code constants: `MODIFICA_DATA=1`, `CANCELLA_DATA=2`, `TUTTO_BENE=3`, `CREA_DATA=4`, `ANNULLA=5`
+`ColorPaletteHelper` (`com.asdamp.x_day.ui`) maps the stored ARGB color to M3 tonal container/on-container colors. Extension functions `DateModel.resolveContainerColor(context)` and `resolveOnContainerColor(context)` are used in both the list adapter and the edit screen.
 
 ### Database
 
-Raw SQLite via `DBAdapter` + `DBHelper`. No Room or ORM.
+Room (SQLite), DB name: `date.db`, **version 9**.
 
-- **DB name**: `date.db` — **DB version**: 8
-- **Table `date`**: one row per tracked event. Primary key is `millisecondiIniziali`. Boolean flags for each time unit are stored as integer columns (`anni`, `mesi`, `settimane`, `giorni`, `ore`, `minuti`, `secondi`).
-- **Table `widget`**: maps widget IDs to a single date (`data` = ms timestamp) and its color.
-- `DBHelper.onUpgrade()` handles migrations from versions 1–7 using a temp-table rename strategy.
+- **`DateEntity`** → table `dates`: one row per tracked event. PK is `id` (autoincrement Int).
+- **`DateDao`**: standard CRUD + `getAllDates(): Flow<List<DateEntity>>` and `getDateById(id): Flow<DateEntity?>`.
+- **`XdayDatabase`**: `@Database` class, single entity.
+- **`LegacyToRoomMigration`** / **`LEGACY_MIGRATIONS`** (`Migrations.kt`): one migration per legacy version 1..8 → 9, from the pre-2.0 `SQLiteOpenHelper` DB (table `date`, Italian columns). Legacy semantics: `millisecondiIniziali` is the *creation* time (old PK), the target is `anno/mese(0-based)/giorno/ora/minuto` read through a lenient local `GregorianCalendar`; older schemas lack some columns (handled via `PRAGMA table_info`). Old single-widget bindings (`widget` table) are copied into `legacy_widget` (appWidgetId → new id), then `date`/`widget` are dropped. Covered by `LegacyMigrationTest` (Robolectric).
+- **`DatabaseModule`** (`di/`): Hilt `@Module` that provides `XdayDatabase` and `DateDao` as singletons.
 
-The `equals()` on `Data` is based solely on `millisecondiIniziali`, which means two `Data` objects with the same creation time are considered equal even if all other fields differ (there is a TODO comment for this).
+### Backward compatibility with the pre-2.0 Play Store app — never rename these
 
-### Activity Flow
+- Launcher: `activity-alias` **`.DateListActivity`** → `ui.MainActivity` (home-screen shortcuts keep working). `MainActivity` itself has no LAUNCHER filter.
+- Widgets: receivers **`com.asdamp.widget.XdayWidgetProvider`** (list) and **`com.asdamp.widget.XdayWidgetSingleDateProvider`** (single), in `LegacyWidgetReceivers.kt`, hidden from the picker. Placed widgets are bound to these component names. `XdaySingleWidget` adopts the old binding via `LegacyWidgetBindings` the first time it renders without Glance state.
+- DB file name `date.db`; SharedPreferences `<package>_preferences` keys `sortby`/`reverse` are migrated into DataStore by `legacySortMigration` (`AppPreferences.kt`).
+- `BootReceiver` handles `MY_PACKAGE_REPLACED`, which reschedules alarms right after the Play Store update.
+
+### Dependency Injection
+
+Hilt (`@HiltAndroidApp` on `MainApplication`). All ViewModels, Repository, NotificationScheduler, AppPreferences are injected via `@Inject`. BroadcastReceivers use `@EntryPoint` / `EntryPointAccessors`.
+
+### Navigation
+
+Single-Activity (`MainActivity`) with Navigation Component. Fragment back-stack managed by NavController. Nav graph has three destinations:
 
 ```
-DateListActivity (launcher)
-    └─ on first run → IntroActivity (AppIntro with Lottie slides)
-    └─ FAB / empty view tap → Add (requestCode = CREA_DATA)
-    └─ list item tap → Add (requestCode = MODIFICA_DATA, passes Data as Parcelable)
-
-Add Activity
-    └─ saves/updates via Costanti.getDB()
-    └─ schedules/cancels alarm via XdayNotification.scheduleNotificationById()
-    └─ triggers widget refresh via Costanti.updateWidget()
-    └─ returns result to DateListActivity via setResult() + Intent extra "data"
+DateListFragment (start)
+    ├─ action_dateList_to_editDate  → DateEditFragment (edit existing, passes dateId)
+    ├─ action_dateList_to_newDate   → DateEditFragment (create new)
+    └─ action_dateList_to_about     → AboutFragment
 ```
 
-`DateListActivity` runs a `Timer` that fires `notifyDataSetChanged()` every 1 second (paused during `Add`), so the countdown text updates in real time.
+Shared element transition (`MaterialContainerTransform`) between list card and edit screen.
 
-### Widget System
+### UI Layer
 
-Two widget providers:
-- **`XdayWidgetProvider`** (`3x3`): shows a scrollable list of all dates via `WidgetRemote` (`RemoteViewsService` / `ListViewFactory`).
-- **`XdayWidgetSingleDateProvider`** (`4x1`): shows a single configurable date; configuration is done via `XdayWidgetSingleDateConfigure`.
+- **`DateListFragment`**: observes `DateListViewModel.sortedDates` (StateFlow). A 1-second coroutine loop calls `adapter.tick()` to refresh countdown text without a full rebind. Extended FAB shrinks/extends on scroll. Sort chips drive `viewModel.setSortMode()`. Staggered spring entry animation on first load.
+- **`DateEditFragment`**: observes `DateEditViewModel.date` (StateFlow). Has a live preview card that animates color changes. Inline color swatches (12 + no-color option) and icon toggles for time units (built programmatically). Uses M3 `MaterialDatePicker` and `MaterialTimePicker`.
+- **`DateListAdapter`**: `ListAdapter<DateModel>` with `DiffUtil`. `tick()` uses partial-bind payloads (`PAYLOAD_TICK`) so only time text refreshes each second.
 
-Widget data refresh is triggered from `MainApplication.aggiornaWidget()` via `notifyAppWidgetViewDataChanged`.
+### ViewModels
 
-### Notifications
+- **`DateListViewModel`**: exposes `sortedDates: StateFlow<List<DateModel>>` (combines repo flow + sort prefs via `List<DateModel>.sortedFor()` in `SortMode.kt`, shared with the list widget) and `sortMode: StateFlow<SortMode>`. Handles delete and sort preference changes; both refresh the widgets.
+- **`DateEditViewModel`**: loads existing date by `dateId` from `SavedStateHandle` (or starts empty for new). `save()` creates/updates via repo, schedules notifications, triggers widget refresh via `WorkManager`. `delete()` cancels notification, deletes from repo, triggers widget refresh.
 
-`XdayNotification` is a `BroadcastReceiver` scheduled via `AlarmManager` (one alarm per date). `refreshNotification` re-schedules all alarms on `BOOT_COMPLETED`. The notification process runs in `:remote` process (see Manifest).
+### Repository
+
+**`DateRepository`** (`@Singleton`, `@Inject`): wraps `DateDao`, maps between `DateEntity` and `DateModel`. All methods are either `Flow`-returning or `suspend`.
 
 ### Preferences
 
-`EasyPrefs` wraps `SharedPreferences`. Key prefs:
-- `isFirstRun` (Boolean): shows `IntroActivity` on first launch
-- `sortby` (String: `"time"` | `"alphabetical"` | `"color"`): list sort mode
-- `reverse` (Boolean): reverses current sort
+**`AppPreferences`** (`@Singleton`, `@Inject`): wraps `DataStore<Preferences>`. Stores:
+- `sort_mode` (Int, default 0): ordinal of `SortMode` enum (`TIME=0`, `ALPHABETICAL=1`, `COLOR=2`)
+- `sort_reversed` (Boolean, default false)
+
+### Widget System
+
+Two Glance (Compose) widgets:
+
+- **`XdayListWidget`** / **`XdayListWidgetReceiver`**: scrollable `LazyColumn` of all dates, each rendered as `DateWidgetCard`. No configuration needed.
+- **`XdaySingleWidget`** / **`XdaySingleWidgetReceiver`**: shows one configurable date via `WidgetSingleConfigActivity`. State stored in `PreferencesGlanceStateDefinition` keyed by `date_id`.
+
+**`DateWidgetCard`**: shared Glance composable used by both widgets.
+
+**`WidgetEntryPoint`**: Hilt `@EntryPoint` for accessing `DateRepository` from Glance workers (which are not Hilt-injected).
+
+**`WidgetRefreshWorker`**: `CoroutineWorker` scheduled via `WorkManager` as periodic work (every 15 min). `WidgetRefreshWorker.refreshNow()` enqueues one-time work after every save/delete and sort change. Calls `updateAll()` on both widget types.
+
+### Notifications
+
+- **`NotificationScheduler`** (`@Singleton`, `@Inject`): schedules/cancels `AlarmManager` alarms. Uses `setExactAndAllowWhileIdle` when exact alarms are permitted, falls back to `setAndAllowWhileIdle` otherwise. Alarm fires `NotificationReceiver` with `dateId` as extra.
+- **`NotificationReceiver`**: `BroadcastReceiver`, uses `goAsync()` + coroutine to fetch the date model and post a notification on channel `"dates"`. Uses Hilt `@EntryPoint` to access `DateRepository`.
+- **`BootReceiver`**: reschedules all future enabled alarms on `BOOT_COMPLETED`, `MY_PACKAGE_REPLACED` or `SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED`.
+- Exact alarms are denied by default on API 34+ (inexact fallback can be ~1h late). `DateEditFragment` offers the "Alarms & reminders" settings page when the notification toggle is turned on without the permission.
+
+Notification channel `"dates"` is created in `MainApplication.onCreate()`.
+
+### App icon
+
+Adaptive vector icon (`drawable/ic_launcher_foreground.xml`, white background, `ic_launcher_monochrome.xml` for themed icons): a redraw of the 2019 Play Store icon (blue `#1E87E3` calendar + clock). `ic_notification.xml` reuses the monochrome paths. `src/main/ic_launcher-web.png` is the 512px Play Store icon.
+
+### About screen
+
+`AboutFragment` (`fragment_about.xml`, plain views, no library): a live countdown card since the first release (reuses `DateListAdapter`), developer card with link chips, and an action list (rate, share, privacy, licenses). Licenses come from `assets/open_source_licenses.html`, regenerated with `./gradlew licenseAdsReleaseReport`.
 
 ### Language / Naming Conventions
 
-The codebase mixes Italian and English. DB column names and many variable names are Italian (`anno`, `mese`, `giorno`, `colore`, `descrizione`, `notifica`, `posizione`). Newer Kotlin code tends toward English. Keep existing conventions when modifying files.
+All new code is Kotlin, English names. The only Italian remaining is in `Migrations.kt` (legacy column names) and some string resource keys. No hardcoded UI text: every label is a string resource translated in all 10 `values-*` locales.
 
-The codebase is also mixed Java/Kotlin: older infrastructure (DB, notifications, widgets, utilities) is Java; newer UI code (`DateListActivity`, `DateListAdapter`, `MainApplication`) is Kotlin.
+### AdMob ids
 
-### Key Third-Party Libraries
+Debug builds use Google's test ids from `app/src/debug/res/values/ads_test_ids.xml`. Release builds need `app/src/main/res/values/private_strings.xml` (git-ignored; CI writes it from the `PRIVATE_STRINGS_XML` secret) with `banner_app_id` and `banner_ad_unit_id`; without it the release build fails on purpose.
 
-- **Joda-Time** + **ThreeTenABP**: date/time arithmetic and period calculation
-- **Glide** (with custom `AppGlideModuleXday` / `GlideApp`): image loading for date covers
-- **OmegaRecyclerView**: RecyclerView with sticky headers (used in `DateListAdapter`)
-- **EasyPrefs**: SharedPreferences wrapper
-- **MaterialDateTimePicker**: date and time picker dialogs in `Add`
-- **Spectrum**: color picker in `Add`
-- **AppIntro** + **Lottie**: onboarding slides in `IntroActivity`
-- **Firebase Crashlytics + Analytics**: crash reporting and event tracking
-- **Timber**: debug logging (planted only in DEBUG builds)
+### Toolchain and Key Libraries
+
+Gradle 9.9, AGP 9.5 (built-in Kotlin: no `kotlin-android` plugin), Kotlin 2.5, KSP 2.3, JDK 21 toolchain, compileSdk/targetSdk 37, minSdk 26. Hilt 2.61 needs `kotlin-metadata-jvm` pinned to the Kotlin version (see `app/build.gradle`). Room 2.8, Navigation 2.10, DataStore 1.3, Glance 1.2, WorkManager 2.12, Coroutines 1.11, Material 1.14, Firebase BoM 35, play-services-ads 25, Robolectric 4.18. `./gradlew dependencyUpdates` lists stable updates only.

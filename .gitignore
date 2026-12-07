@@ -34,13 +34,6 @@ captures/
 
 # IntelliJ
 *.iml
-.idea/workspace.xml
-.idea/tasks.xml
-.idea/gradle.xml
-.idea/assetWizardSettings.xml
-.idea/dictionaries
-.idea/libraries
-.idea/caches
 
 # Keystore files
 # Uncomment the following line if you do not want to check your keystore files in.
@@ -63,3 +56,24 @@ fastlane/Preview.html
 fastlane/screenshots
 fastlane/test_output
 fastlane/readme.md
+
+# Real AdMob ids for release builds (see app/src/debug/res/values/ads_test_ids.xml)
+app/src/main/res/values/private_strings.xml
+
+# Android Studio "Generate Signed Bundle/APK" output
+app/ads/
+app/full/
+
+# Local-only files
+.claude/settings.local.json
+icon_preview/
+service_account.json
+
+# AI tooling (impeccable agents/skills, Claude Code local config)
+.claude/
+.github/agents/
+.github/hooks/
+.github/skills/
+
+# Android Studio / IntelliJ project settings (per developer)
+.idea/

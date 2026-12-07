@@ -1,13 +1,16 @@
 package com.asdamp.x_day.ui
 
+import android.app.Application
 import android.graphics.Color
 import androidx.core.graphics.ColorUtils
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
 class ColorPaletteHelperTest {
 
     @Test

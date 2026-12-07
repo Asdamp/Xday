@@ -4,8 +4,6 @@ import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
 import com.asdamp.x_day.model.DateModel
 import com.asdamp.x_day.notification.NotificationScheduler
 import com.asdamp.x_day.repository.DateRepository
@@ -81,14 +79,14 @@ class DateEditViewModel @Inject constructor(
     }
 
     private fun refreshWidgets() {
-        WorkManager.getInstance(context)
-            .enqueue(OneTimeWorkRequestBuilder<WidgetRefreshWorker>().build())
+        WidgetRefreshWorker.refreshNow(context)
     }
 
     // color = -1 sentinel: no color chosen → DateEditFragment falls back to M3 theme primary
     private fun emptyDateModel() = DateModel(
         id = 0,
-        targetMs = System.currentTimeMillis(),
+        // Whole minute: the pickers only set hours and minutes.
+        targetMs = System.currentTimeMillis() / 60_000 * 60_000,
         createdAtMs = System.currentTimeMillis(),
         description = "",
         color = -1,

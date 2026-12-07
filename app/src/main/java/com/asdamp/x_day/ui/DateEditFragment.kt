@@ -3,7 +3,17 @@ package com.asdamp.x_day.ui
 import android.animation.ValueAnimator
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.os.Bundle
+import timber.log.Timber
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import android.provider.Settings
+import android.os.Build
+import android.net.Uri
+import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.app.AlarmManager
+import androidx.annotation.StringRes
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +31,7 @@ import androidx.navigation.fragment.findNavController
 import com.asdamp.x_day.R
 import com.asdamp.x_day.databinding.FragmentDateEditBinding
 import com.asdamp.x_day.model.DateModel
-import com.asdamp.x_day.model.TimeComponents
+import com.asdamp.x_day.model.buildCountdownTexts
 import com.asdamp.x_day.viewmodel.DateEditViewModel
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.timepicker.MaterialTimePicker
@@ -56,36 +66,38 @@ class DateEditFragment : Fragment() {
 
     private data class UnitToggle(
         val iconRes: Int,
-        val label: String,
+        @StringRes val label: Int,
         val isEnabled: (DateModel) -> Boolean,
         val copyWith: (DateModel, Boolean) -> DateModel,
     )
 
     private val unitToggles = listOf(
-        UnitToggle(R.drawable.ic_ms_event, "Anni",
+        UnitToggle(R.drawable.ic_ms_event, R.string.unit_short_years,
             { it.showYears }, { m, v -> m.copy(showYears = v) }),
-        UnitToggle(R.drawable.ic_ms_calendar_month, "Mesi",
+        UnitToggle(R.drawable.ic_ms_calendar_month, R.string.unit_short_months,
             { it.showMonths }, { m, v -> m.copy(showMonths = v) }),
-        UnitToggle(R.drawable.ic_ms_date_range, "Sett.",
+        UnitToggle(R.drawable.ic_ms_date_range, R.string.unit_short_weeks,
             { it.showWeeks }, { m, v -> m.copy(showWeeks = v) }),
-        UnitToggle(R.drawable.ic_ms_today, "Giorni",
+        UnitToggle(R.drawable.ic_ms_today, R.string.unit_short_days,
             { it.showDays }, { m, v -> m.copy(showDays = v) }),
-        UnitToggle(R.drawable.ic_ms_schedule, "Ore",
+        UnitToggle(R.drawable.ic_ms_schedule, R.string.unit_short_hours,
             { it.showHours }, { m, v -> m.copy(showHours = v) }),
-        UnitToggle(R.drawable.ic_ms_timer, "Min.",
+        UnitToggle(R.drawable.ic_ms_timer, R.string.unit_short_minutes,
             { it.showMinutes }, { m, v -> m.copy(showMinutes = v) }),
-        UnitToggle(R.drawable.ic_ms_hourglass, "Sec.",
+        UnitToggle(R.drawable.ic_ms_hourglass, R.string.unit_short_seconds,
             { it.showSeconds }, { m, v -> m.copy(showSeconds = v) }),
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sharedElementEnterTransition = MaterialContainerTransform().apply {
+        val transform = MaterialContainerTransform().apply {
             drawingViewId = R.id.nav_host_fragment
             duration = 400L
             scrimColor = Color.TRANSPARENT
             fadeMode = MaterialContainerTransform.FADE_MODE_THROUGH
         }
+        sharedElementEnterTransition = transform
+        sharedElementReturnTransition = transform
     }
 
     override fun onCreateView(
@@ -120,6 +132,7 @@ class DateEditFragment : Fragment() {
         binding.switchNotification.setOnCheckedChangeListener { _, checked ->
             if (checked != viewModel.date.value.notificationEnabled) {
                 viewModel.updateDate(viewModel.date.value.copy(notificationEnabled = checked))
+                if (checked) askForExactAlarmsIfNeeded()
             }
         }
 
@@ -157,16 +170,21 @@ class DateEditFragment : Fragment() {
         currentCardColor = containerColor
 
         // Preview texts
-        binding.tvPreviewLabel.text = model.description.uppercase().ifBlank { "NOME EVENTO" }
+        val dateStr = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy")
+            .withLocale(java.util.Locale.getDefault())
+            .format(java.time.Instant.ofEpochMilli(model.targetMs)
+                .atZone(java.time.ZoneId.systemDefault()).toLocalDate())
+        binding.tvPreviewLabel.text = model.description.uppercase().ifBlank { dateStr.uppercase() }
         binding.tvPreviewLabel.setTextColor(onContainerColor)
 
         val tc = model.computeTimeComponents()
-        val (countdown, subtitle) = buildCountdownTexts(model, tc)
+        val (countdown, subtitle) = model.buildCountdownTexts(resources)
         binding.tvPreviewCountdown.text = countdown
         binding.tvPreviewCountdown.setTextColor(onContainerColor)
         binding.tvPreviewSubtitle.text = subtitle
         binding.tvPreviewSubtitle.setTextColor(onContainerColor)
-        binding.tvPreviewSubtitle.alpha = 0.7f
+        binding.tvPreviewDate.text = dateStr
+        binding.tvPreviewDate.setTextColor(onContainerColor)
 
         val ghostVal = when {
             model.showYears && tc.years > 0 -> tc.years.toString()
@@ -211,24 +229,6 @@ class DateEditFragment : Fragment() {
         }
     }
 
-    private fun buildCountdownTexts(model: DateModel, tc: TimeComponents): Pair<String, String> {
-        val suffix = if (model.isPast) " fa" else ""
-        val countdown = when {
-            model.showYears && tc.years > 0 -> "${tc.years} anni$suffix"
-            model.showMonths && tc.months > 0 -> "${tc.months} mesi$suffix"
-            model.showWeeks && tc.weeks > 0 -> "${tc.weeks} settimane$suffix"
-            model.showDays && tc.days > 0 -> "${tc.days} giorni$suffix"
-            model.showHours && tc.hours > 0 -> "${tc.hours} ore$suffix"
-            model.showMinutes && tc.minutes > 0 -> "${tc.minutes} minuti$suffix"
-            model.showSeconds -> "${tc.seconds} secondi$suffix"
-            else -> "–"
-        }
-        val parts = mutableListOf<String>()
-        if (model.showYears && tc.years > 0 && model.showMonths) parts.add("${tc.months} mesi")
-        if (model.showDays && tc.days > 0 && parts.isNotEmpty()) parts.add("${tc.days} gg")
-        return Pair(countdown, parts.joinToString(" · "))
-    }
-
     // ---- SWATCHES ----
 
     private val swatchViews = mutableListOf<View>()
@@ -236,19 +236,19 @@ class DateEditFragment : Fragment() {
     private fun buildSwatches() {
         val container = binding.llSwatches
         val dp = resources.displayMetrics.density
-        val size = (30 * dp).toInt()
-        val margin = (8 * dp).toInt()
+        // View is 36dp: 30dp circle + 3dp ring-space on each side → ring never overflows
+        val size = (36 * dp).toInt()
+        val inset = (3 * dp).toInt()
+        val margin = (6 * dp).toInt()
 
-        // "No color" swatch
+        val noColorDrawable = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setStroke((1.5 * dp).toInt(), 0xFF888888.toInt())
+            setColor(Color.TRANSPARENT)
+        }
         val noColorView = View(requireContext()).apply {
-            layoutParams = LinearLayout.LayoutParams(size, size).also {
-                it.marginEnd = margin
-            }
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setStroke((1.5 * dp).toInt(), 0xFF888888.toInt())
-                setColor(Color.TRANSPARENT)
-            }
+            layoutParams = LinearLayout.LayoutParams(size, size).also { it.marginEnd = margin }
+            background = InsetDrawable(noColorDrawable, inset)
             tag = -1
             setOnClickListener { onSwatchSelected(-1) }
         }
@@ -256,14 +256,13 @@ class DateEditFragment : Fragment() {
         swatchViews.add(noColorView)
 
         swatchColors.forEach { color ->
+            val drawable = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(color)
+            }
             val swatchView = View(requireContext()).apply {
-                layoutParams = LinearLayout.LayoutParams(size, size).also {
-                    it.marginEnd = margin
-                }
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(color)
-                }
+                layoutParams = LinearLayout.LayoutParams(size, size).also { it.marginEnd = margin }
+                background = InsetDrawable(drawable, inset)
                 tag = color
                 setOnClickListener { onSwatchSelected(color) }
             }
@@ -278,15 +277,13 @@ class DateEditFragment : Fragment() {
 
     private fun updateSwatchSelections(selectedColor: Int) {
         val dp = resources.displayMetrics.density
+        val ringColor = com.google.android.material.color.MaterialColors.getColor(
+            requireContext(), com.google.android.material.R.attr.colorOnSurface, android.graphics.Color.WHITE
+        )
         swatchViews.forEach { v ->
             val isSelected = v.tag == selectedColor
-            val bg = v.background as? GradientDrawable ?: return@forEach
-            bg.setStroke(
-                if (isSelected) (3 * dp).toInt() else 0,
-                0xFF000000.toInt()
-            )
-            v.scaleX = if (isSelected) 1.15f else 1f
-            v.scaleY = if (isSelected) 1.15f else 1f
+            val drawable = (v.background as? InsetDrawable)?.drawable as? GradientDrawable ?: return@forEach
+            drawable.setStroke(if (isSelected) (4 * dp).toInt() else 0, ringColor)
         }
     }
 
@@ -321,7 +318,7 @@ class DateEditFragment : Fragment() {
             }
 
             val labelView = TextView(requireContext()).apply {
-                text = toggle.label
+                setText(toggle.label)
                 textSize = 8f
                 setTextColor(0xFFCAC4D0.toInt())
                 setPadding(0, (3 * dp).toInt(), 0, 0)
@@ -394,12 +391,15 @@ class DateEditFragment : Fragment() {
             Instant.ofEpochMilli(current.targetMs), ZoneId.systemDefault()
         )
         val picker = MaterialTimePicker.Builder()
-            .setTimeFormat(TimeFormat.CLOCK_24H)
+            .setTimeFormat(
+                if (android.text.format.DateFormat.is24HourFormat(requireContext())) TimeFormat.CLOCK_24H
+                else TimeFormat.CLOCK_12H
+            )
             .setHour(ldt.hour)
             .setMinute(ldt.minute)
             .build()
         picker.addOnPositiveButtonClickListener {
-            val newLdt = ldt.withHour(picker.hour).withMinute(picker.minute)
+            val newLdt = ldt.withHour(picker.hour).withMinute(picker.minute).withSecond(0).withNano(0)
             val newMs = newLdt.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
             viewModel.updateDate(current.copy(targetMs = newMs))
         }
@@ -409,5 +409,29 @@ class DateEditFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    /**
+     * Since Android 14 exact alarms are denied by default: without them the "day has come"
+     * notification can arrive up to an hour late. Offer the system setting once per toggle.
+     */
+    private fun askForExactAlarmsIfNeeded() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val alarmManager = requireContext().getSystemService(AlarmManager::class.java)
+        if (alarmManager.canScheduleExactAlarms()) return
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.exact_alarm_title)
+            .setMessage(R.string.exact_alarm_message)
+            .setPositiveButton(R.string.exact_alarm_allow) { _, _ ->
+                val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                    .setData(Uri.fromParts("package", requireContext().packageName, null))
+                try {
+                    startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                    Timber.w(e, "No exact alarm settings screen")
+                }
+            }
+            .setNegativeButton(R.string.exact_alarm_later, null)
+            .show()
     }
 }

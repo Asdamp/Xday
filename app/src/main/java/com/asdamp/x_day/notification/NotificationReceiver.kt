@@ -51,7 +51,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
                 val notification = NotificationCompat.Builder(context, "dates")
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(model.description)
+                    .setContentTitle(model.description.ifBlank { context.getString(R.string.app_name) })
                     .setContentText(context.getString(R.string.Notifica_il_giorno_e_arrivato))
                     .setAutoCancel(true)
                     .setContentIntent(pendingIntent)

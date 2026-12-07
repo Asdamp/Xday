@@ -43,6 +43,6 @@
     <fragment
         android:id="@+id/aboutFragment"
         android:name="com.asdamp.x_day.ui.AboutFragment"
-        android:label="About" />
+        android:label="@string/about" />
 
 </navigation>

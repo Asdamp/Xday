@@ -22,6 +22,7 @@ import com.asdamp.x_day.databinding.ActivityWidgetConfigBinding
 import com.asdamp.x_day.databinding.ItemWidgetConfigDateBinding
 import com.asdamp.x_day.model.DateModel
 import com.asdamp.x_day.ui.ColorPaletteHelper
+import com.asdamp.x_day.ui.applySystemInsetsAsPadding
 import com.asdamp.x_day.ui.isDarkTheme
 import com.asdamp.x_day.viewmodel.DateListViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -43,6 +44,7 @@ class WidgetSingleConfigActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityWidgetConfigBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applySystemInsetsAsPadding()
 
         appWidgetId = intent.extras?.getInt(
             AppWidgetManager.EXTRA_APPWIDGET_ID,
@@ -71,18 +73,13 @@ class WidgetSingleConfigActivity : AppCompatActivity() {
 
     private fun onDateSelected(date: DateModel) {
         lifecycleScope.launch {
-            // Glance 1.0.0 has no public getGlanceId(Int) API.
-            // AppWidgetId.hashCode() == appWidgetId since Int.hashCode() is the int itself in JVM.
-            val allIds = GlanceAppWidgetManager(this@WidgetSingleConfigActivity)
-                .getGlanceIds(XdaySingleWidget::class.java)
-            val targetId = allIds.find { it.hashCode() == appWidgetId } ?: allIds.firstOrNull()
+            val glanceId = GlanceAppWidgetManager(this@WidgetSingleConfigActivity)
+                .getGlanceIdBy(intent) ?: return@launch
 
-            if (targetId != null) {
-                updateAppWidgetState(this@WidgetSingleConfigActivity, PreferencesGlanceStateDefinition, targetId) { prefs ->
-                    prefs.toMutablePreferences().apply { this[XdaySingleWidget.DATE_ID_KEY] = date.id }
-                }
-                XdaySingleWidget().update(this@WidgetSingleConfigActivity, targetId)
+            updateAppWidgetState(this@WidgetSingleConfigActivity, PreferencesGlanceStateDefinition, glanceId) { prefs ->
+                prefs.toMutablePreferences().apply { this[XdaySingleWidget.DATE_ID_KEY] = date.id }
             }
+            XdaySingleWidget().update(this@WidgetSingleConfigActivity, glanceId)
 
             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId))
             finish()

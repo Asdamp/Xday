@@ -1,17 +1,30 @@
 package com.asdamp.x_day.ui
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.asdamp.x_day.R
 import com.asdamp.x_day.databinding.ItemDateBinding
 import com.asdamp.x_day.model.DateModel
-import com.asdamp.x_day.model.TimeComponents
+import com.asdamp.x_day.model.buildCountdownTexts
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 class DateListAdapter(
     private val onItemClick: (DateModel, ItemDateBinding) -> Unit,
 ) : ListAdapter<DateModel, DateListAdapter.ViewHolder>(DIFF) {
+
+    private val dateFormatter = DateTimeFormatter.ofPattern("d MMM yyyy")
+        .withLocale(java.util.Locale.getDefault())
+
+    /** Called every second from the Fragment to refresh only time text, no animation. */
+    fun tick() {
+        if (itemCount > 0) notifyItemRangeChanged(0, itemCount, PAYLOAD_TICK)
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemDateBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -22,26 +35,45 @@ class DateListAdapter(
         holder.bind(getItem(position))
     }
 
+    override fun onBindViewHolder(holder: ViewHolder, position: Int, payloads: List<Any>) {
+        if (payloads.contains(PAYLOAD_TICK)) {
+            holder.bindTime(getItem(position))
+        } else {
+            super.onBindViewHolder(holder, position, payloads)
+        }
+    }
+
     inner class ViewHolder(private val binding: ItemDateBinding) :
         RecyclerView.ViewHolder(binding.root) {
+
+        private var onContainerColor: Int = Color.BLACK
 
         fun bind(model: DateModel) {
             val context = binding.root.context
             val containerColor = model.resolveContainerColor(context)
-            val onContainerColor = model.resolveOnContainerColor(context)
+            onContainerColor = model.resolveOnContainerColor(context)
 
             binding.root.setOnClickListener { onItemClick(model, binding) }
             binding.cardView.setCardBackgroundColor(containerColor)
             binding.cardView.transitionName = "date_card_${model.id}"
 
-            // Label (event name)
-            binding.tvLabel.text = model.description.uppercase()
+            val dateStr = dateFormatter.format(
+                Instant.ofEpochMilli(model.targetMs).atZone(ZoneId.systemDefault()).toLocalDate()
+            )
+            binding.tvLabel.text = model.description.uppercase().ifBlank { dateStr.uppercase() }
             binding.tvLabel.setTextColor(onContainerColor)
+            binding.tvGhost.setTextColor(onContainerColor)
+            binding.tvCountdown.setTextColor(onContainerColor)
+            binding.tvSubtitle.setTextColor(onContainerColor)
+            binding.tvDate.setTextColor(onContainerColor)
+            binding.tvDate.text = dateStr
 
+            bindTime(model)
+        }
+
+        fun bindTime(model: DateModel) {
             val tc = model.computeTimeComponents()
-
-            // Ghost number: biggest non-zero enabled unit
-            val ghostValue = when {
+            binding.tvGhost.text = when {
                 model.showYears && tc.years > 0 -> tc.years.toString()
                 model.showMonths && tc.months > 0 -> tc.months.toString()
                 model.showWeeks && tc.weeks > 0 -> tc.weeks.toString()
@@ -51,45 +83,15 @@ class DateListAdapter(
                 model.showSeconds -> tc.seconds.toString()
                 else -> ""
             }
-            binding.tvGhost.text = ghostValue
-            binding.tvGhost.setTextColor(onContainerColor)
-
-            // Countdown: biggest unit with label
-            val (countdownText, subtitleText) = buildCountdownTexts(model, tc)
+            val (countdownText, subtitleText) = model.buildCountdownTexts(itemView.context.resources)
             binding.tvCountdown.text = countdownText
-            binding.tvCountdown.setTextColor(onContainerColor)
             binding.tvSubtitle.text = subtitleText
-            binding.tvSubtitle.setTextColor(onContainerColor)
-            binding.tvSubtitle.alpha = 0.7f
-        }
-
-        private fun buildCountdownTexts(model: DateModel, tc: TimeComponents): Pair<String, String> {
-            val suffix = if (model.isPast) " fa" else ""
-
-            // Countdown: leading unit + label
-            val countdown = when {
-                model.showYears && tc.years > 0 -> "${tc.years} anni$suffix"
-                model.showMonths && tc.months > 0 -> "${tc.months} mesi$suffix"
-                model.showWeeks && tc.weeks > 0 -> "${tc.weeks} settimane$suffix"
-                model.showDays && tc.days > 0 -> "${tc.days} giorni$suffix"
-                model.showHours && tc.hours > 0 -> "${tc.hours} ore$suffix"
-                model.showMinutes && tc.minutes > 0 -> "${tc.minutes} minuti$suffix"
-                model.showSeconds -> "${tc.seconds} secondi$suffix"
-                else -> "–"
-            }
-
-            // Subtitle: secondary breakdown
-            val parts = mutableListOf<String>()
-            if (model.showYears && tc.years > 0 && model.showMonths) parts.add("${tc.months} mesi")
-            if ((model.showMonths && tc.months > 0 || model.showYears && tc.years > 0) && model.showDays && tc.days > 0) parts.add("${tc.days} gg")
-            if (model.showHours && tc.hours > 0 && !parts.isEmpty()) parts.add("${tc.hours}h")
-            val subtitle = parts.joinToString(" · ")
-
-            return Pair(countdown, subtitle)
         }
     }
 
     companion object {
+        private val PAYLOAD_TICK = Any()
+
         private val DIFF = object : DiffUtil.ItemCallback<DateModel>() {
             override fun areItemsTheSame(old: DateModel, new: DateModel) = old.id == new.id
             override fun areContentsTheSame(old: DateModel, new: DateModel) = old == new

@@ -1,5 +1,9 @@
 package com.asdamp.x_day.viewmodel
 
+import android.app.Application
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.work.testing.WorkManagerTestInitHelper
 import app.cash.turbine.test
 import com.asdamp.x_day.model.DateModel
 import com.asdamp.x_day.model.SortMode
@@ -20,9 +24,16 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
 class DateListViewModelTest {
+
+    private val context: Context = ApplicationProvider.getApplicationContext()
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var repo: DateRepository
@@ -38,6 +49,7 @@ class DateListViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
+        WorkManagerTestInitHelper.initializeTestWorkManager(context)
         repo = mockk(relaxed = true)
         prefs = mockk(relaxed = true)
         every { repo.getAllDates() } returns flowOf(emptyList())
@@ -52,7 +64,7 @@ class DateListViewModelTest {
 
     @Test
     fun `initial sortedDates is empty`() = runTest {
-        val vm = DateListViewModel(repo, prefs)
+        val vm = DateListViewModel(repo, prefs, context)
         // Collect one emission via turbine; the stateIn initial value is emptyList()
         vm.sortedDates.test {
             val first = awaitItem()
@@ -66,7 +78,7 @@ class DateListViewModelTest {
         val dates = listOf(testDate(1, targetMs = 3000L), testDate(2, targetMs = 1000L))
         every { repo.getAllDates() } returns flowOf(dates)
         every { prefs.sortMode } returns flowOf(SortMode.TIME.ordinal)
-        val vm = DateListViewModel(repo, prefs)
+        val vm = DateListViewModel(repo, prefs, context)
         vm.sortedDates.test {
             // Skip the initial empty list (stateIn default)
             val first = awaitItem()
@@ -82,7 +94,7 @@ class DateListViewModelTest {
         val dates = listOf(testDate(1, description = "Zebra"), testDate(2, description = "Apple"))
         every { repo.getAllDates() } returns flowOf(dates)
         every { prefs.sortMode } returns flowOf(SortMode.ALPHABETICAL.ordinal)
-        val vm = DateListViewModel(repo, prefs)
+        val vm = DateListViewModel(repo, prefs, context)
         vm.sortedDates.test {
             // Skip the initial empty list (stateIn default)
             val first = awaitItem()
@@ -94,7 +106,7 @@ class DateListViewModelTest {
 
     @Test
     fun `deleteDate calls repository`() = runTest {
-        val vm = DateListViewModel(repo, prefs)
+        val vm = DateListViewModel(repo, prefs, context)
         val date = testDate(1)
         vm.deleteDate(date)
         testScheduler.advanceUntilIdle()

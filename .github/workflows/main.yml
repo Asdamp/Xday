@@ -1,61 +1,41 @@
-name: Deploy App CI
+name: Deploy to Play Store Beta
 
 on:
   push:
     branches:
-      - '*'
-      - '!master'
-jobs:
-  build:
+      - main
 
+jobs:
+  release:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
-      - name: set up JDK 17
-        uses: actions/setup-java@v1
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
         with:
-          java-version: 17
+          java-version: '21'
+          distribution: 'temurin'
 
-      ## cache Gradle dependencies and wrapper to reduce build time
-      - name: Cache Gradle Wrapper
-        uses: actions/cache@v3
-        with:
-          path: ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-wrapper-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
-  
-      - name: Cache Gradle Dependencies
-        uses: actions/cache@v3
-        with:
-          path: ~/.gradle/caches
-          key: ${{ runner.os }}-gradle-caches-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-caches-
-      - name: Grant rights
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant execute permission to gradlew
         run: chmod +x gradlew
 
-      - name: Grant rights build
-        run: chmod +x build.gradle
-        
-      - name: Create Google Services JSON File
+      - name: Create google-services.json
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: echo $GOOGLE_SERVICES_JSON | base64 -di > ./app/google-services.json
-        
-      - name: Create Private Strings
+        run: echo $GOOGLE_SERVICES_JSON | base64 -d > ./app/google-services.json
+
+      - name: Create private_strings.xml
         env:
           PRIVATE_STRINGS_XML: ${{ secrets.PRIVATE_STRINGS_XML }}
-        run: echo $PRIVATE_STRINGS_XML | base64 -di > ./app/src/main/res/values/private_strings.xml        
-            
-      - name: Build with Gradle
-        id: build
-        run: ./gradlew build
+        run: echo $PRIVATE_STRINGS_XML | base64 -d > ./app/src/main/res/values/private_strings.xml
 
       - name: Build Release AAB
-        id: buildRelease
         run: ./gradlew bundleAdsRelease
 
       - name: Sign AAB
@@ -68,16 +48,13 @@ jobs:
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
           keyPassword: ${{ secrets.KEY_PASSWORD }}
 
-          
       - name: Create service_account.json
-        id: createServiceAccount
         run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
 
-      - name: Deploy to Play Store (BETA)
-        id: deploy
+      - name: Deploy to Play Store Beta
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: ./service_account.json
           packageName: com.asdamp.x_day
-          releaseFiles: ./app/build/outputs/bundle/adsRelease/app-ads-release.aab
-          track: PublicBeta
+          releaseFiles: ${{ steps.sign.outputs.signedReleaseFile }}
+          track: beta

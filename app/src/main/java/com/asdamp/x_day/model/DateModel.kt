@@ -1,5 +1,7 @@
 package com.asdamp.x_day.model
 
+import android.content.res.Resources
+import com.asdamp.x_day.R
 import com.asdamp.x_day.database.DateEntity
 import java.time.Instant
 import java.time.ZoneId
@@ -99,6 +101,28 @@ data class TimeComponents(
     val minutes: Long,
     val seconds: Long,
 )
+
+fun DateModel.buildCountdownTexts(res: Resources): Pair<String, String> {
+    val tc = computeTimeComponents()
+    val parts = mutableListOf<String>()
+    if (showYears   && tc.years   > 0) parts.add(res.getQuantityString(R.plurals.Anni,       tc.years.toInt(),   tc.years.toInt()))
+    if (showMonths  && tc.months  > 0) parts.add(res.getQuantityString(R.plurals.Mesi,       tc.months.toInt(),  tc.months.toInt()))
+    if (showWeeks   && tc.weeks   > 0) parts.add(res.getQuantityString(R.plurals.Settimane,  tc.weeks.toInt(),   tc.weeks.toInt()))
+    if (showDays    && tc.days    > 0) parts.add(res.getQuantityString(R.plurals.Giorni,     tc.days.toInt(),    tc.days.toInt()))
+    if (showHours)                     parts.add(res.getQuantityString(R.plurals.Ore,        tc.hours.toInt(),   tc.hours.toInt()))
+    if (showMinutes)                   parts.add(res.getQuantityString(R.plurals.Minuti,     tc.minutes.toInt(), tc.minutes.toInt()))
+    if (showSeconds)                   parts.add(res.getQuantityString(R.plurals.Secondi,    tc.seconds.toInt(), tc.seconds.toInt()))
+    val countdown = if (parts.isNotEmpty()) parts[0] else when {
+        showSeconds -> res.getQuantityString(R.plurals.Secondi,   0, 0)
+        showMinutes -> res.getQuantityString(R.plurals.Minuti,    0, 0)
+        showHours   -> res.getQuantityString(R.plurals.Ore,       0, 0)
+        showDays    -> res.getQuantityString(R.plurals.Giorni,    0, 0)
+        showWeeks   -> res.getQuantityString(R.plurals.Settimane, 0, 0)
+        showMonths  -> res.getQuantityString(R.plurals.Mesi,      0, 0)
+        else        -> res.getQuantityString(R.plurals.Anni,      0, 0)
+    }
+    return Pair(countdown, parts.drop(1).joinToString("  ·  "))
+}
 
 fun DateEntity.toModel() = DateModel(
     id = id,

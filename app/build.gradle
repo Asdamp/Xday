@@ -1,66 +1,66 @@
 apply plugin: 'com.android.application'
-apply plugin: "com.jaredsburrows.license"
+apply plugin: 'com.jaredsburrows.license'
 apply plugin: 'com.google.devtools.ksp'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
-apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 apply plugin: 'com.google.dagger.hilt.android'
 
+kotlin {
+    jvmToolchain(21)
+}
+
 android {
+    namespace 'com.asdamp.x_day'
+    compileSdk 37
+
     buildFeatures {
         viewBinding true
         buildConfig true
+        resValues true
+        compose true
     }
-    lintOptions {
+    lint {
         disable 'MissingTranslation'
     }
-    kotlin {
-        jvmToolchain(21)
-    }
     defaultConfig {
-        applicationId "com.asdamp.x_day"
-        multiDexEnabled true
-        minSdkVersion 26
-        targetSdkVersion 33
-        compileSdk 34
+        applicationId 'com.asdamp.x_day'
+        minSdk 26
+        targetSdk 37
+        versionCode 53
+        versionName '2.0'
         vectorDrawables.useSupportLibrary = true
-        versionCode 51
-        versionName "2.0-beta5"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     buildTypes {
         release {
             minifyEnabled true
-            zipAlignEnabled true
-            debuggable false
-        }
-        debug {
-            zipAlignEnabled false
-            minifyEnabled false
-            debuggable true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    flavorDimensions "version"
+    flavorDimensions += 'version'
     productFlavors {
         ads {
-            dimension "version"
-            resValue "string", "app_name", "Xday"
-            resValue "string", "play_store_link", "https://play.google.com/store/apps/details?id=com.asdamp.x_day"
+            dimension 'version'
+            resValue 'string', 'app_name', 'Xday'
+            resValue 'string', 'play_store_link', 'https://play.google.com/store/apps/details?id=com.asdamp.x_day'
         }
         full {
-            dimension "version"
+            dimension 'version'
             applicationId 'com.asdamp.x_dayAdFree'
-            versionNameSuffix "AdFree"
-            resValue "string", "play_store_link", "https://play.google.com/store/apps/details?id=com.asdamp.x_dayAdFree"
-            resValue "string", "app_name", "Xday Adfree"
+            versionNameSuffix 'AdFree'
+            resValue 'string', 'play_store_link', 'https://play.google.com/store/apps/details?id=com.asdamp.x_dayAdFree'
+            resValue 'string', 'app_name', 'Xday Adfree'
         }
     }
-    namespace 'com.asdamp.x_day'
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
-    compileSdk 34
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
 }
 
 ksp {
@@ -76,94 +76,68 @@ licenseReport {
 
 dependencies {
     // Core
-    implementation 'androidx.core:core-ktx:1.12.0'
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
-    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'androidx.core:core-ktx:1.19.1'
+    implementation 'androidx.activity:activity-ktx:1.13.0'
+    implementation 'androidx.fragment:fragment-ktx:1.9.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
 
     // Room
-    implementation "androidx.room:room-runtime:2.6.1"
-    implementation "androidx.room:room-ktx:2.6.1"
-    ksp "androidx.room:room-compiler:2.6.1"
+    implementation 'androidx.room:room-runtime:2.8.5'
+    implementation 'androidx.room:room-ktx:2.8.5'
+    ksp 'androidx.room:room-compiler:2.8.5'
 
     // Hilt
-    implementation 'com.google.dagger:hilt-android:2.48'
-    ksp 'com.google.dagger:hilt-android-compiler:2.48'
+    implementation 'com.google.dagger:hilt-android:2.61'
+    ksp 'com.google.dagger:hilt-android-compiler:2.61'
+    // Hilt 2.61 bundles a kotlin-metadata reader that stops at Kotlin 2.4: align it with Kotlin 2.5.
+    ksp 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0'
+    annotationProcessor 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0'
 
     // Navigation
-    implementation "androidx.navigation:navigation-fragment-ktx:2.7.5"
-    implementation "androidx.navigation:navigation-ui-ktx:2.7.5"
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.10.2'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.10.2'
 
     // DataStore
-    implementation "androidx.datastore:datastore-preferences:1.0.0"
-
-    // ViewModel + Coroutines
-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2"
-    implementation "androidx.lifecycle:lifecycle-livedata-ktx:2.6.2"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
+    implementation 'androidx.datastore:datastore-preferences:1.3.0'
 
     // Glance (widgets)
-    implementation "androidx.glance:glance-appwidget:1.0.0"
-    implementation "androidx.glance:glance-material3:1.0.0"
+    implementation 'androidx.glance:glance-appwidget:1.2.0'
+    implementation 'androidx.glance:glance-material3:1.2.0'
 
     // WorkManager
-    implementation "androidx.work:work-runtime-ktx:2.9.0"
+    implementation 'androidx.work:work-runtime-ktx:2.12.0'
 
     // Firebase
-    implementation(platform("com.google.firebase:firebase-bom:32.3.1"))
-    implementation("com.google.firebase:firebase-crashlytics")
-    implementation("com.google.firebase:firebase-analytics")
+    implementation platform('com.google.firebase:firebase-bom:35.2.0')
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-analytics'
 
     // Ads
-    implementation 'com.google.android.gms:play-services-ads:22.4.0'
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
 
     // UI
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.10.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.recyclerview:recyclerview:1.3.1'
-    implementation 'androidx.preference:preference-ktx:1.2.1'
-    implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'androidx.palette:palette-ktx:1.0.0'
-    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation 'androidx.vectordrawable:vectordrawable:1.1.0'
-    implementation 'androidx.annotation:annotation:1.7.0'
-
-    // Images
-    implementation 'com.github.bumptech.glide:glide:4.16.0'
-    ksp 'com.github.bumptech.glide:ksp:4.16.0'
-    implementation 'de.hdodenhof:circleimageview:3.1.0'
-
-    // Lottie
-    implementation 'com.airbnb.android:lottie:6.1.0'
-
-    // AppIntro 6.x
-    implementation 'com.github.AppIntro:AppIntro:6.1.0'
-
-    // Color picker
-    implementation 'com.thebluealliance:spectrum:0.7.1'
-
-    // Power menu
-    implementation 'com.github.skydoves:powermenu:2.2.4'
-
-    // About screen
-    implementation 'com.github.jrvansuita:MaterialAbout:0.3.0'
-
-    // SwitchIcon (keep - not in removal list)
-    implementation 'com.github.zagum:Android-SwitchIcon:1.4.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.annotation:annotation:1.11.0'
 
     // Utils
-    implementation 'org.apache.commons:commons-lang3:3.13.0'
     implementation 'com.jakewharton.timber:timber:5.0.1'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'
-    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3"
-    testImplementation "io.mockk:mockk:1.13.8"
-    testImplementation "app.cash.turbine:turbine:1.0.0"
-    testImplementation "org.robolectric:robolectric:4.11.1"
-    androidTestImplementation('androidx.test.espresso:espresso-core:3.6.0-alpha01')
-    androidTestImplementation "androidx.room:room-testing:2.6.1"
-    androidTestImplementation "androidx.test:runner:1.5.2"
-    androidTestImplementation "androidx.test:rules:1.5.0"
-    androidTestImplementation "androidx.test.ext:junit:1.1.5"
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
+    testImplementation 'io.mockk:mockk:1.14.13'
+    testImplementation 'app.cash.turbine:turbine:1.2.1'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    testImplementation 'androidx.test:core-ktx:1.7.0'
+    testImplementation 'androidx.work:work-testing:2.12.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    androidTestImplementation 'androidx.room:room-testing:2.8.5'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test:rules:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google's public AdMob TEST ids, debug builds only.
+     Release builds take the real ids from app/src/main/res/values/private_strings.xml
+     (git-ignored; created by CI from the PRIVATE_STRINGS_XML secret). -->
+<resources>
+    <string name="banner_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+</resources>

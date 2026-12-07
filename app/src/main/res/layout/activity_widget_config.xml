@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Scegli la data da mostrare"
+        android:text="@string/select_widget_date"
         android:textSize="18sp"
         android:textStyle="bold"
         android:paddingBottom="12dp" />
