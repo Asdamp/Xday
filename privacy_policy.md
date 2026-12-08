@@ -1,39 +1,66 @@
-## Privacy Policy
+# Xday Privacy Policy
 
 Last updated: December 8, 2026
 
-Xday is an open source app made by Antonio Altieri. This page explains what data the app handles and why.
+This privacy policy applies to the Android app **Xday** (package `com.asdamp.x_day`), developed by **Antonio Altieri** ("I", "me"), an independent developer. It explains what data the app collects, how it is used and shared, how long it is kept and how you can have it deleted.
 
-**Your dates stay on your device**
+Contact: AltieriAntonio.dev@gmail.com
 
-The dates you add (name, date and time, color and display settings) are stored only on your device. I don't collect them and they are never sent to me or to anyone else. If you uninstall the app, they are deleted.
+## Data you enter in the app
 
-**Third-party services**
+The dates you add (name, date and time, color and display settings) are stored only on your device. I don't collect them and they are never sent to me or to anyone else.
 
-The free version of Xday uses these Google services, which collect some data on their own:
+## Data collected by third-party services
 
-*   **Google AdMob** shows ads. It may collect your device's advertising ID, IP address and information about how you interact with ads, to show ads and measure them. You can reset or delete your advertising ID, or opt out of personalized ads, in your device settings. [AdMob privacy policy](https://policies.google.com/technologies/ads)
-*   **Firebase Analytics** collects usage statistics tied to a random app instance ID, such as which screens are opened and the device model, to help me understand how the app is used. [Firebase privacy and security](https://firebase.google.com/support/privacy)
-*   **Firebase Crashlytics** collects crash reports (the error, device model, operating system version and app state at the time of the crash) so I can fix bugs. [Firebase privacy and security](https://firebase.google.com/support/privacy)
+Xday is free and uses these Google services, which collect some data automatically:
 
-Data collected by these services is encrypted in transit. These services are governed by [Google's Privacy Policy](https://policies.google.com/privacy).
+| Service | Data collected | Purpose |
+|---|---|---|
+| Google AdMob | Advertising ID, IP address (used to estimate an approximate location), app interactions with ads, diagnostic data | Advertising, ad measurement, fraud prevention |
+| Firebase Analytics | App instance ID, app interactions (such as which screens are opened), device model and operating system version | Analytics |
+| Firebase Crashlytics | Crash logs and diagnostic data (the error, device model, operating system version, app state at the time of the crash), installation ID | Fixing bugs |
 
-The ad-free version of Xday doesn't use AdMob.
+Xday doesn't collect your name, email address, contacts, photos, files or precise location.
 
-**Permissions**
+Links to the privacy policies of these services:
 
-*   **Notifications** and **alarms and reminders**: to notify you at the time of an event you chose.
-*   **Run at startup**: to restore your event notifications after the device restarts.
-*   **Internet and network state**: used only by the services listed above.
+* [Google Privacy Policy](https://policies.google.com/privacy)
+* [How Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites)
+* [AdMob and advertising](https://policies.google.com/technologies/ads)
+* [Firebase privacy and security](https://firebase.google.com/support/privacy)
 
-**Children**
+## Sharing
 
-Xday is not directed to children under 13, and I don't knowingly collect personal information from them.
+The data listed above is shared with Google, which provides the services. I don't sell personal data and I don't share it with anyone else.
 
-**Changes**
+## Retention and deletion
+
+* **Dates you enter:** kept on your device until you delete them or uninstall the app.
+* **Firebase Analytics:** user-level data is kept for 2 months, then deleted automatically.
+* **Firebase Crashlytics:** crash reports are kept for 90 days, then deleted automatically.
+* **AdMob:** data is kept by Google as described in the Google Privacy Policy.
+
+You can delete or reset your advertising ID, or opt out of personalized ads, in your device settings (Settings → Privacy → Ads). To ask for the deletion of the analytics and crash data linked to your installation, write to AltieriAntonio.dev@gmail.com: I will delete it within 30 days.
+
+## Security
+
+All data collected by these services is encrypted in transit (HTTPS).
+
+## Permissions
+
+* **Notifications** and **alarms and reminders:** to notify you at the time of an event you chose.
+* **Run at startup:** to restore your event notifications after the device restarts.
+* **Internet and network state:** used only by the services listed above.
+* **Advertising ID:** used by AdMob and Firebase Analytics as described above.
+
+## Children
+
+Xday is not directed to children under 13, and I don't knowingly collect personal data from them. If you believe a child has used the app and data was collected, write to me and I will delete it.
+
+## Your rights
+
+Depending on where you live (for example in the European Union, under the GDPR), you may have the right to access, correct or delete your personal data, or to object to its processing. To exercise these rights, write to AltieriAntonio.dev@gmail.com.
+
+## Changes
 
 If this policy changes, the new version will be published on this page with a new date.
-
-**Contact**
-
-For any question about this policy, write to AltieriAntonio.dev@gmail.com.
