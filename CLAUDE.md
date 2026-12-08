@@ -147,6 +147,12 @@ All new code is Kotlin, English names. The only Italian remaining is in `Migrati
 
 Debug builds use Google's test ids from `app/src/debug/res/values/ads_test_ids.xml`. Release builds need `app/src/main/res/values/private_strings.xml` (git-ignored; CI writes it from the `PRIVATE_STRINGS_XML` secret) with `banner_app_id` and `banner_ad_unit_id`; without it the release build fails on purpose.
 
+### Release and CI
+
+- `main` is the only branch. Every push to `main` runs `.github/workflows/main.yml`: it asks Play for the next free versionCode (`scripts/play_publish.py next-version-code`), builds `bundleAdsRelease -PversionCode=<n>`, signs it and rolls it out on the **beta** track. Never bump `versionCode` by hand (the value in `app/build.gradle` is only the local default).
+- Production: run the manual workflow "Promote beta to production draft" (`production-draft.yml`). It copies the latest completed beta release, with the notes in `distribution/whatsnew/whatsnew-<lang>`, to production as a **draft**; then review and send it from the Play Console.
+- On this app every committed Play edit is sent for review automatically (`changesNotSentForReview` is rejected), so store listing changes go public as soon as they are approved.
+
 ### Toolchain and Key Libraries
 
 Gradle 9.9, AGP 9.5 (built-in Kotlin: no `kotlin-android` plugin), Kotlin 2.5, KSP 2.3, JDK 21 toolchain, compileSdk/targetSdk 37, minSdk 26. Hilt 2.61 needs `kotlin-metadata-jvm` pinned to the Kotlin version (see `app/build.gradle`). Room 2.8, Navigation 2.10, DataStore 1.3, Glance 1.2, WorkManager 2.12, Coroutines 1.11, Material 1.14, Firebase BoM 35, play-services-ads 25, Robolectric 4.18. `./gradlew dependencyUpdates` lists stable updates only.

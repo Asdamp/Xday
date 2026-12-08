@@ -27,7 +27,8 @@ android {
         applicationId 'com.asdamp.x_day'
         minSdk 26
         targetSdk 37
-        versionCode 53
+        // CI passes -PversionCode=<next code on Play>; local builds use the last released one
+        versionCode Integer.parseInt((project.findProperty('versionCode') ?: '53').toString())
         versionName '2.0'
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'

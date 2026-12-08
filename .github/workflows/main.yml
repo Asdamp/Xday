@@ -1,9 +1,16 @@
 name: Deploy to Play Store Beta
 
+# Every push to main builds the ads release with the next free versionCode
+# and rolls it out on the beta track.
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: play-store
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -22,8 +29,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
-      - name: Grant execute permission to gradlew
-        run: chmod +x gradlew
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Create google-services.json
         env:
@@ -43,8 +52,20 @@ jobs:
           printf '%s' "$PRIVATE_STRINGS_XML" | base64 -d > $F 2>/dev/null || printf '%s' "$PRIVATE_STRINGS_XML" > $F
           python3 -c 'import xml.dom.minidom,sys; xml.dom.minidom.parse(sys.argv[1])' $F
 
+      - name: Create service_account.json
+        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
+
+      - name: Next versionCode
+        id: version
+        run: |
+          pip install --quiet google-api-python-client google-auth
+          code=$(python3 scripts/play_publish.py next-version-code --key service_account.json)
+          name=$(grep -oP "versionName '\\K[^']+" app/build.gradle)
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "name=$name ($code)" >> "$GITHUB_OUTPUT"
+
       - name: Build Release AAB
-        run: ./gradlew bundleAdsRelease
+        run: ./gradlew bundleAdsRelease -PversionCode=${{ steps.version.outputs.code }}
 
       - name: Sign AAB
         id: sign
@@ -56,9 +77,6 @@ jobs:
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
           keyPassword: ${{ secrets.KEY_PASSWORD }}
 
-      - name: Create service_account.json
-        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
-
       - name: Deploy to Play Store Beta
         uses: r0adkll/upload-google-play@v1
         with:
@@ -66,3 +84,5 @@ jobs:
           packageName: com.asdamp.x_day
           releaseFiles: ${{ steps.sign.outputs.signedReleaseFile }}
           track: beta
+          releaseName: ${{ steps.version.outputs.name }}
+          whatsNewDirectory: distribution/whatsnew
