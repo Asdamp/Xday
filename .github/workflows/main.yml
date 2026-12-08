@@ -78,11 +78,7 @@ jobs:
           keyPassword: ${{ secrets.KEY_PASSWORD }}
 
       - name: Deploy to Play Store Beta
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: ./service_account.json
-          packageName: com.asdamp.x_day
-          releaseFiles: ${{ steps.sign.outputs.signedReleaseFile }}
-          track: beta
-          releaseName: ${{ steps.version.outputs.name }}
-          whatsNewDirectory: distribution/whatsnew
+        run: |
+          python3 scripts/play_publish.py upload --key service_account.json \
+            --aab "${{ steps.sign.outputs.signedReleaseFile }}" --track beta \
+            --name "${{ steps.version.outputs.name }}" --notes distribution/whatsnew
