@@ -3,6 +3,8 @@ package com.asdamp.x_day.widget
 import com.asdamp.x_day.R
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -21,27 +23,32 @@ import com.asdamp.x_day.model.SortMode
 import com.asdamp.x_day.model.sortedFor
 import com.asdamp.x_day.ui.isDarkTheme
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 
 class XdayListWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val dates: List<DateModel> = try {
-            val entryPoint = EntryPointAccessors.fromApplication(
-                context.applicationContext,
-                WidgetEntryPoint::class.java,
-            )
-            val prefs = entryPoint.appPreferences()
-            entryPoint.dateRepository().getAllDates().first().sortedFor(
-                SortMode.fromOrdinal(prefs.sortMode.first()),
-                prefs.sortReversed.first(),
-            )
-        } catch (e: Exception) {
-            emptyList()
-        }
+        val entryPoint = EntryPointAccessors.fromApplication(
+            context.applicationContext,
+            WidgetEntryPoint::class.java,
+        )
+        val prefs = entryPoint.appPreferences()
+        // Collected inside the composition: while a Glance session is alive, updateAll()
+        // only recomposes it, so data read once here would stay stale.
+        val datesFlow = combine(
+            entryPoint.dateRepository().getAllDates(),
+            prefs.sortMode,
+            prefs.sortReversed,
+        ) { dates, mode, reversed ->
+            dates.sortedFor(SortMode.fromOrdinal(mode), reversed)
+        }.catch { emit(emptyList()) }
+        val initial = datesFlow.first()
         val isDark = context.isDarkTheme()
 
         provideContent {
+            val dates by datesFlow.collectAsState(initial)
             WidgetContent(dates, isDark)
         }
     }

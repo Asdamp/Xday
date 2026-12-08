@@ -3,7 +3,8 @@ package com.asdamp.x_day.widget
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -30,7 +31,8 @@ import androidx.glance.text.TextStyle
 import com.asdamp.x_day.model.DateModel
 import com.asdamp.x_day.ui.isDarkTheme
 import dagger.hilt.android.EntryPointAccessors
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flowOf
 
 class XdaySingleWidget : GlanceAppWidget() {
 
@@ -50,12 +52,14 @@ class XdaySingleWidget : GlanceAppWidget() {
             val size = LocalSize.current
             val isCompact = size.height < 100.dp
             val dateId = currentState(DATE_ID_KEY) ?: -1
-            val date by produceState<DateModel?>(null, dateId) {
-                val loaded = if (dateId > 0) {
-                    runCatching { repo.getDateById(dateId).first() }.getOrNull()
-                } else null
-                value = loaded
-            }
+            // Collected, not read once: updateAll() only recomposes a live session.
+            val date by remember(dateId) {
+                if (dateId > 0) {
+                    repo.getDateById(dateId).catch { emit(null) }
+                } else {
+                    flowOf(null)
+                }
+            }.collectAsState(null)
             SingleWidgetContent(date = date, isDark = isDark, isCompact = isCompact)
         }
     }
